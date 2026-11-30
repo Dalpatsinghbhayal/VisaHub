@@ -142,7 +142,7 @@
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* ===== Laptop (thodi kam width) ===== */
+/* ===== Laptop ===== */
 @media (max-width: 1200px) {
   .nav-container {
     padding: 0 24px;
@@ -1173,7 +1173,7 @@
   font-size: 13px;
   line-height: 21.13px;
   color: #263746;
-  /* 2 line ke baad "…" */
+  /* after 2 lines "…" */
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -1976,7 +1976,7 @@
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.05));
 }
 
-/* dt (label) HTML me pehle hai, par dikhna value ke neeche chahiye */
+/* dt (label) HTML */
 .why-stat {
   display: flex;
   flex-direction: column-reverse;
@@ -2169,7 +2169,7 @@
   color: #fca5a5;
 }
 
-/* Sirf screen reader ke liye (label dikhta nahi, par padha jata hai) */
+/*only screen reader*/
 .trk-sr-only {
   position: absolute;
   width: 1px;

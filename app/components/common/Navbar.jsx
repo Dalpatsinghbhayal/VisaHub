@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -17,17 +17,29 @@ const navLinks = [
 
 export default function Navbar() {
   const pathname = usePathname();
+
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
-  const isActive = (href) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  // Check whether the component has mounted in the browser
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
+  // Check whether the current navigation link is active
+  const isActive = (href) => {
+    if (!mounted) return false;
+
+    return href === "/" ? pathname === "/" : pathname.startsWith(href);
+  };
+
+  // Close the mobile navigation menu
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <header className="nav-header">
       <div className="nav-container">
-        {/* Logo: public/img/logo.png */}
+        {/* Website Logo */}
         <Link href="/" className="nav-logo" onClick={closeMenu}>
           <Image
             src="/img/logo.png"
@@ -38,7 +50,7 @@ export default function Navbar() {
           />
         </Link>
 
-        {/* Mobile menu button */}
+        {/* Mobile Menu Toggle Button */}
         <button
           type="button"
           className={`nav-hamburger ${menuOpen ? "nav-hamburger-open" : ""}`}
@@ -51,32 +63,31 @@ export default function Navbar() {
           <span />
         </button>
 
-        {/* Links + CTA */}
+        {/* Navigation Links and Apply Button */}
         <div className={`nav-menu ${menuOpen ? "nav-menu-open" : ""}`}>
           <nav aria-label="Main navigation">
             <ul className="nav-links">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className={`nav-link ${
-                      isActive(link.href) ? "nav-active" : ""
-                    }`}
-                    aria-current={isActive(link.href) ? "page" : undefined}
-                    onClick={closeMenu}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+              {navLinks.map((link) => {
+                const active = isActive(link.href);
+
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className={`nav-link ${active ? "nav-active" : ""}`}
+                      aria-current={active ? "page" : undefined}
+                      onClick={closeMenu}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
-          <Link
-            href="/apply"
-            className="nav-apply-btn"
-            onClick={closeMenu}
-          >
+          {/* Apply for Visa Button */}
+          <Link href="/apply" className="nav-apply-btn" onClick={closeMenu}>
             Apply for Visa
           </Link>
         </div>

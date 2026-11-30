@@ -13,7 +13,7 @@
 }
 
 html {
-  color-scheme: light; /* dark mode me bhi light hi rahe */
+  color-scheme: light; 
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

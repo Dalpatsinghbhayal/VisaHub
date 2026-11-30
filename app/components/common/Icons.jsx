@@ -320,3 +320,173 @@ export function RouteIcon({ className }) {
     </Svg>
   );
 }
+
+
+// about page icons
+export function GlobeIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M2.5 12h19M12 2.5c2.5 2.7 3.8 6 3.8 9.5s-1.3 6.8-3.8 9.5c-2.5-2.7-3.8-6-3.8-9.5s1.3-6.8 3.8-9.5Z" />
+    </Svg>
+  );
+}
+
+export function CompassIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="m15.5 8.5-2 5-5 2 2-5Z" />
+    </Svg>
+  );
+}
+
+export function EyeIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" />
+      <circle cx="12" cy="12" r="3" />
+    </Svg>
+  );
+}
+
+export function SparkleIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M10 4.5 11.6 9 16 10.5 11.6 12 10 16.5 8.4 12 4 10.5 8.4 9Z" />
+      <path d="M17.5 3v4M15.5 5h4M17 15.5v5M14.5 18h5" />
+    </Svg>
+  );
+}
+
+export function FileTextIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <rect x="4.5" y="2.5" width="15" height="19" rx="2" />
+      <path d="M8.5 8h7M8.5 12h7M8.5 16h4" />
+    </Svg>
+  );
+}
+
+export function DocumentCheckIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8Z" />
+      <path d="M14 2.5V8h5.5" />
+      <path d="m9 14.5 2 2 4-4" />
+    </Svg>
+  );
+}
+
+/* ---------- Explore Destinations page ---------- */
+export function FilterIcon({ className }) {
+  return (
+    <Svg className={className} strokeWidth={2.4}>
+      <path d="M4 7h16M7 12h10M10 17h4" />
+    </Svg>
+  );
+}
+
+export function FolderSearchIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M21 11V8a2 2 0 0 0-2-2h-7L10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6" />
+      <circle cx="17" cy="16.5" r="3" />
+      <path d="m19.2 18.7 2.3 2.3" />
+    </Svg>
+  );
+}
+
+export function MessageIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M4 4.5h16v12H8l-4 3.5Z" />
+      <path d="M8 9h8M8 12.5h5" />
+    </Svg>
+  );
+}
+
+export function ShapesIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M12 3.5 8.5 9.5h7Z" />
+      <rect x="4" y="13" width="7" height="7" />
+      <circle cx="16.5" cy="16.5" r="3.5" />
+    </Svg>
+  );
+}
+
+export function ClipboardCheckIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <rect x="5" y="4.5" width="14" height="17" rx="2" />
+      <path d="M9 3h6v3H9z" />
+      <path d="m9 13.5 2 2 4-4.5" />
+    </Svg>
+  );
+}
+
+/* Region tile icons */
+export function CastleIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M4 21V9h3V6h2v3h2V6h2v3h2V6h2v3h3v12Z" />
+      <path d="M10 21v-4a2 2 0 0 1 4 0v4" />
+    </Svg>
+  );
+}
+
+export function PagodaIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M12 3 4 7h16Z" />
+      <path d="M6 7v3h12V7M3 13l3-3h12l3 3Z" />
+      <path d="M6 13v8h12v-8M10 21v-4h4v4" />
+    </Svg>
+  );
+}
+
+export function MosqueIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M8 11a4 4 0 0 1 8 0" />
+      <path d="M12 4v3M4 21V10M20 21V10M7 21V11h10v10Z" />
+      <path d="M10.5 21v-3a1.5 1.5 0 0 1 3 0v3" />
+    </Svg>
+  );
+}
+
+export function CityIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <rect x="4" y="3" width="10" height="18" />
+      <path d="M14 9h6v12h-6M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1M17 13h.5M17 17h.5" />
+    </Svg>
+  );
+}
+
+export function SailIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M12 3v13M12 4l6 10h-6M12 6l-5 8h5" />
+      <path d="M3 17h18l-2 3H5Z" />
+    </Svg>
+  );
+}
+
+export function TreesIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="m8 3-5 8h3l-3 5h10l-3-5h3Z" />
+      <path d="M8 16v5M16 8l4 6h-2.5l2.5 4h-7M16 18v3" />
+    </Svg>
+  );
+}
+
+export function MountainIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="m2.5 19 7-11 4.5 7 2.5-3.5L21.5 19Z" />
+    </Svg>
+  );
+}

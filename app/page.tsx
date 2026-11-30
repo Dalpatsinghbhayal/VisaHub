@@ -1,5 +1,5 @@
 import HeroSection from "./components/home/HeroSection";
-// // import Navbar from "./components/Navbar";
+
 import PopularDestinations from "./components/home/PopularDestinations";
 import HowItWorks from "./components/home/HowItWorks";
 import VisaServices from "./components/home/VisaServices";
