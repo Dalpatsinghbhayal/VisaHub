@@ -9,7 +9,7 @@ import {
   PlaneConnectIcon,
   QuestionBubbleIcon,
   StarCircleIcon,
-} from "./Icons";
+} from "../common/Icons";
 
 /* ---------- Services ka data ---------- */
 const services = [

@@ -1,12 +1,9 @@
-
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
-import Navbar from "./components/Navbar";
-// import "./components/Navbar.css";
-// import "./globals.css";
-// import "./components/HeroSection.css";
+import "./globals.css";
 import "./styles/components.css";
-// import "./components/PopularDestinations.css";
+import Navbar from "./components/common/Navbar";
+import Footer from "./components/common/Footer";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -29,13 +26,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${manrope.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
+    <html lang="en" className={`${inter.variable} ${manrope.variable}`}>
+      <body>
         <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );

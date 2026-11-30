@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowIcon, HeadsetIcon } from "./Icons";
+import { ArrowIcon, HeadsetIcon } from "../common/Icons";
 
 export default function FinalCTA() {
   return (

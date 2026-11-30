@@ -14,7 +14,7 @@ import {
   PinIcon,
   SearchIcon,
   ShieldIcon,
-} from "./Icons";
+} from "../common/Icons";
 
 const destinations = [
   "France (Schengen Area)",

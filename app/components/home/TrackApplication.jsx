@@ -10,7 +10,7 @@ import {
   LockIcon,
   RefreshIcon,
   SearchIcon,
-} from "./Icons";
+} from "../common/Icons";
 
 /* ---------- Sample pipeline  data ---------- */
 const stages = [

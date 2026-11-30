@@ -1,4 +1,4 @@
-import { ChecklistIcon,  FileUploadIcon, GlobeSearchIcon, HeadsetIcon,} from "./Icons";
+import { ChecklistIcon,  FileUploadIcon, GlobeSearchIcon, HeadsetIcon,} from "../common/Icons";
 
 /* ---------- Steps ka data ---------- */
 const steps = [

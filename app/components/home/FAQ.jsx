@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDownIcon } from "./Icons";
+import { ChevronDownIcon } from "../common/Icons";
 
 /* ---------- FAQ ka data ----------
    Figma me sirf sawaal the. Jawab sample hain:

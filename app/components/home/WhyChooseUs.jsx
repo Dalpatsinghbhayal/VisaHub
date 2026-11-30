@@ -3,7 +3,7 @@ import {
   HeadsetIcon,  
   ListCheckIcon,
   RouteIcon,
-} from "./Icons";
+} from "../common/Icons";
 
 /* ---------- Features ka data ---------- */
 const features = [

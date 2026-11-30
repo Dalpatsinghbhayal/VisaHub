@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowIcon } from "./Icons";
+import { ArrowIcon } from "../common/Icons";
 
 /* ---------- Featured (bada) card ka data ---------- */
 const featured = {
