@@ -1,11 +1,10 @@
+
 "use client";
 
 import { useState } from "react";
 import { ChevronDownIcon } from "../common/Icons";
 
-/* ---------- FAQ ka data ----------
-   Figma me sirf sawaal the. Jawab sample hain:
-   team / client se final text lekar yahan badal dena. */
+// Replace sample answers with approved content from the team or client.
 const faqs = [
   {
     question: "How long does the visa application process usually take?",
@@ -30,7 +29,6 @@ const faqs = [
 ];
 
 export default function FAQ() {
-  // Kaunsa sawaal khula hai (index). null = sab band
   const [openIndex, setOpenIndex] = useState(null);
 
   const toggle = (index) => {
@@ -38,22 +36,24 @@ export default function FAQ() {
   };
 
   return (
-    <section className="faq-section" id="faq">
+    <section className="faq-section" id="faq" aria-labelledby="faq-title">
       <div className="faq-container">
-        {/* ================= Header ================= */}
         <div className="faq-header">
           <span className="faq-pill">
             <span className="faq-pill-dot" aria-hidden="true" />
             Help &amp; Clarity
           </span>
-          <h2 className="faq-title">Frequently Asked Questions</h2>
+
+          <h2 className="faq-title" id="faq-title">
+            Frequently Asked Questions
+          </h2>
+
           <p className="faq-intro">
             Everything you need to know about timelines, prerequisites, and
             visa formats.
           </p>
         </div>
 
-        {/* ================= Accordion ================= */}
         <div className="faq-list">
           {faqs.map((item, index) => {
             const isOpen = openIndex === index;
@@ -75,7 +75,11 @@ export default function FAQ() {
                     onClick={() => toggle(index)}
                   >
                     <span>{item.question}</span>
-                    <ChevronDownIcon className="faq-chevron" />
+
+                    <ChevronDownIcon
+                      className="faq-chevron"
+                      aria-hidden="true"
+                    />
                   </button>
                 </h3>
 
@@ -83,7 +87,9 @@ export default function FAQ() {
                   id={panelId}
                   role="region"
                   aria-labelledby={buttonId}
+                  aria-hidden={!isOpen}
                   className="faq-answer-wrap"
+                  hidden={!isOpen}
                 >
                   <div className="faq-answer-inner">
                     <p className="faq-answer">{item.answer}</p>

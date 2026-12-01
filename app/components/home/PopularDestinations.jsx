@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowIcon } from "../common/Icons";
 
-/* ---------- Featured (bada) card ka data ---------- */
+// Featured destination data.
 const featured = {
   flag: "🇫🇷",
   country: "France",
@@ -10,7 +10,8 @@ const featured = {
   ribbon: "Most Applied",
   eyebrow: "European Union Flagship",
   title: "France Schengen Visa",
-  description: "Allows seamless movement across all 29 member nations without domestic internal border controls.",
+  description:
+    "A short-stay Schengen visa may allow travel across participating Schengen countries, subject to the visa conditions and applicable rules.",
   image: "/img/france.jpg",
   stats: [
     { label: "Visa Category", value: "Short-Stay Schengen" },
@@ -21,14 +22,15 @@ const featured = {
   href: "/destinations/france",
 };
 
-/* ----------  card's data ---------- */
+// Destination card data.
 const destinations = [
   {
     flag: "🇬🇧",
     badge: "UK Standard",
     name: "United Kingdom",
     image: "/img/uk.jpg",
-    description: "Standard Visitor Visa guidance for tourism, family visits, and short business trips.",
+    description:
+      "Standard Visitor Visa guidance for tourism, family visits, and short business trips.",
     category: "Standard Visitor",
     href: "/destinations/united-kingdom",
   },
@@ -38,7 +40,8 @@ const destinations = [
     tag: { label: "e-Visa Eligible", variant: "blue" },
     name: "Japan (e-Visa)",
     image: "/img/japan.jpg",
-    description: "Digital application assistance for eligible passport holders travelling for tourism.",
+    description:
+      "Electronic visa application guidance and document checklist information for eligible travellers.",
     category: "Electronic Visa",
     href: "/destinations/japan",
   },
@@ -49,7 +52,7 @@ const destinations = [
     name: "United Arab Emirates",
     image: "/img/uae.jpg",
     description:
-      "Consular entry checklist and application facilitation for 30 and 60 day stays.",
+      "Explore tourist entry requirements and application guidance for different stay durations.",
     category: "Entry Permit",
     href: "/destinations/uae",
   },
@@ -58,7 +61,8 @@ const destinations = [
     badge: "Singapore",
     name: "Singapore (e-Visa)",
     image: "/img/singapore.jpg",
-    description: "Electronic entry visa submission support and document checklist review.",
+    description:
+      "Electronic visa application guidance and document checklist review.",
     category: "Electronic Visa",
     href: "/destinations/singapore",
   },
@@ -66,35 +70,41 @@ const destinations = [
 
 export default function PopularDestinations() {
   return (
-    <section className="pd-section">
+    <section className="pd-section" aria-labelledby="pd-title">
       <div className="pd-container">
-        {/* ================= Header ================= */}
+        {/* Header */}
         <div className="pd-header">
           <div>
             <p className="pd-eyebrow">
               <span className="pd-eyebrow-dot" aria-hidden="true" />
               Global Entry Hub
             </p>
-            <h2 className="pd-title">Popular Destinations</h2>
+
+            <h2 className="pd-title" id="pd-title">
+              Popular Destinations
+            </h2>
           </div>
+
           <p className="pd-intro">
-            Discover verified visa prerequisites, document turnarounds, and
-            consular requirements curated for frequent travel hubs.
+            Explore popular travel destinations and find information about visa
+            categories, application requirements, and relevant travel
+            guidelines.
           </p>
         </div>
 
-        {/* ================= Grid ================= */}
+        {/* Destination Grid */}
         <div className="pd-grid">
-          {/* ---------- Featured card ---------- */}
+          {/* Featured Card */}
           <article className="pd-featured">
             <div className="pd-featured-media">
               <Image
                 src={featured.image}
-                alt={`${featured.country} street with the Eiffel Tower`}
+                alt={`${featured.country} and the Eiffel Tower`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 680px"
                 className="pd-img"
               />
+
               <div className="pd-featured-gradient" aria-hidden="true" />
 
               <div className="pd-featured-badges">
@@ -102,6 +112,7 @@ export default function PopularDestinations() {
                   <span aria-hidden="true">{featured.flag}</span>
                   {featured.country}
                 </span>
+
                 <span className="pd-access-pill">{featured.accessBadge}</span>
               </div>
 
@@ -109,77 +120,88 @@ export default function PopularDestinations() {
 
               <div className="pd-featured-content">
                 <p className="pd-featured-eyebrow">{featured.eyebrow}</p>
+
                 <h3 className="pd-featured-title">{featured.title}</h3>
+
                 <p className="pd-featured-desc">{featured.description}</p>
               </div>
             </div>
 
             <div className="pd-featured-body">
               <dl className="pd-stats">
-                {featured.stats.map((s) => (
-                  <div key={s.label} className="pd-stat">
-                    <dt className="pd-stat-label">{s.label}</dt>
-                    <dd className="pd-stat-value">{s.value}</dd>
+                {featured.stats.map((stat) => (
+                  <div key={stat.label} className="pd-stat">
+                    <dt className="pd-stat-label">{stat.label}</dt>
+
+                    <dd className="pd-stat-value">{stat.value}</dd>
                   </div>
                 ))}
               </dl>
 
               <div className="pd-featured-footer">
                 <ul className="pd-tags">
-                  {featured.tags.map((t, i) => (
+                  {featured.tags.map((tag, index) => (
                     <li
-                      key={t}
-                      className={`pd-tag ${i === 0 ? "pd-tag-primary" : ""}`}
+                      key={tag}
+                      className={`pd-tag ${
+                        index === 0 ? "pd-tag-primary" : ""
+                      }`}
                     >
-                      {t}
+                      {tag}
                     </li>
                   ))}
                 </ul>
+
                 <Link href={featured.href} className="pd-featured-link">
                   Explore {featured.country} Visa
-                  <ArrowIcon className="pd-arrow" />
+                  <ArrowIcon className="pd-arrow" aria-hidden="true" />
                 </Link>
               </div>
             </div>
           </article>
 
-          {/* ---------- 4  cards ---------- */}
+          {/* Destination Cards */}
           <div className="pd-cards">
-            {destinations.map((d) => (
-              <article key={d.name} className="pd-card">
+            {destinations.map((destination) => (
+              <article key={destination.name} className="pd-card">
                 <div className="pd-card-media">
                   <Image
-                    src={d.image}
-                    alt={d.name}
+                    src={destination.image}
+                    alt={`${destination.name} destination`}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 280px"
                     className="pd-img"
                   />
+
                   <div className="pd-card-gradient" aria-hidden="true" />
 
                   <span className="pd-card-badge">
-                    <span aria-hidden="true">{d.flag}</span>
-                    {d.badge}
+                    <span aria-hidden="true">{destination.flag}</span>
+                    {destination.badge}
                   </span>
 
-                  {d.tag && (
-                    <span className={`pd-card-tag pd-card-tag-${d.tag.variant}`}>
-                      {d.tag.label}
+                  {destination.tag && (
+                    <span
+                      className={`pd-card-tag pd-card-tag-${destination.tag.variant}`}
+                    >
+                      {destination.tag.label}
                     </span>
                   )}
 
-                  <h3 className="pd-card-name">{d.name}</h3>
+                  <h3 className="pd-card-name">{destination.name}</h3>
                 </div>
 
                 <div className="pd-card-body">
-                  <p className="pd-card-desc">{d.description}</p>
+                  <p className="pd-card-desc">{destination.description}</p>
+
                   <div className="pd-card-footer">
                     <p className="pd-card-category">
-                      Category: <strong>{d.category}</strong>
+                      Category: <strong>{destination.category}</strong>
                     </p>
-                    <Link href={d.href} className="pd-card-link">
+
+                    <Link href={destination.href} className="pd-card-link">
                       Explore Visa
-                      <ArrowIcon className="pd-arrow-sm" />
+                      <ArrowIcon className="pd-arrow-sm" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>

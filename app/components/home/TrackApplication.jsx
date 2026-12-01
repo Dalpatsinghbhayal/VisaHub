@@ -12,11 +12,12 @@ import {
   SearchIcon,
 } from "../common/Icons";
 
-/* ---------- Sample pipeline  data ---------- */
+// Sample application tracking stages.
 const stages = [
   {
     title: "Stage 1: Application Received",
-    description: "Dossier registered into intake portal & client checklist initialized.",
+    description:
+      "Application details are received and the initial checklist is prepared.",
     status: "completed",
     label: "Completed",
     Icon: CheckIcon,
@@ -24,7 +25,7 @@ const stages = [
   {
     title: "Stage 2: Under Review",
     description:
-      "Consular pre-verification, invitation checks & biometric scheduling active.",
+      "Application documents and supporting information are being reviewed.",
     status: "active",
     label: "In Progress",
     Icon: RefreshIcon,
@@ -32,7 +33,7 @@ const stages = [
   {
     title: "Stage 3: Decision Updated",
     description:
-      "Embassy determination issued, sticker / e-Visa generated & passport dispatched.",
+      "The application decision is updated when information becomes available.",
     status: "upcoming",
     label: "Upcoming",
     Icon: ClockIcon,
@@ -41,11 +42,13 @@ const stages = [
 
 export default function TrackApplication() {
   const router = useRouter();
+
   const [reference, setReference] = useState("");
   const [error, setError] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
     const value = reference.trim();
 
     if (!value) {
@@ -53,27 +56,44 @@ export default function TrackApplication() {
       return;
     }
 
+    if (value.length > 100) {
+      setError("Reference number must not exceed 100 characters.");
+      return;
+    }
+
     setError("");
+
     router.push(`/track?ref=${encodeURIComponent(value)}`);
   };
 
+  const handleReferenceChange = (e) => {
+    setReference(e.target.value);
+
+    if (error) {
+      setError("");
+    }
+  };
+
   return (
-    <section className="trk-section" id="track">
+    <section className="trk-section" id="track" aria-labelledby="trk-title">
       <div className="trk-card">
         <div className="trk-glow-top" aria-hidden="true" />
 
         <div className="trk-grid">
-          {/* ================= Left: form ================= */}
+          {/* Left: Tracking Form */}
           <div className="trk-left">
             <span className="trk-pill">
-              <RefreshIcon className="trk-pill-icon" />
+              <RefreshIcon className="trk-pill-icon" aria-hidden="true" />
               Application Status
             </span>
 
-            <h2 className="trk-title">Track Your Visa Application</h2>
+            <h2 className="trk-title" id="trk-title">
+              Track Your Visa Application
+            </h2>
+
             <p className="trk-intro">
-              Enter your official reference number to check the current stage
-              of your consular dossier review and dispatch.
+              Enter your reference number to check your application status, if
+              tracking is available for your application.
             </p>
 
             <form className="trk-form" onSubmit={handleSubmit} noValidate>
@@ -81,21 +101,27 @@ export default function TrackApplication() {
                 <label htmlFor="trk-reference" className="trk-sr-only">
                   Reference number
                 </label>
-                <IdCardIcon className="trk-input-icon" />
+
+                <IdCardIcon className="trk-input-icon" aria-hidden="true" />
+
                 <input
                   id="trk-reference"
+                  name="reference"
                   type="text"
                   className="trk-input"
                   placeholder="e.g. TVH-8820-4192"
                   value={reference}
-                  onChange={(e) => setReference(e.target.value)}
-                  aria-invalid={error ? "true" : undefined}
+                  onChange={handleReferenceChange}
+                  aria-invalid={Boolean(error)}
                   aria-describedby={error ? "trk-error" : undefined}
                   autoComplete="off"
+                  maxLength={100}
+                  required
                 />
               </div>
+
               <button type="submit" className="trk-btn">
-                <SearchIcon className="trk-btn-icon" />
+                <SearchIcon className="trk-btn-icon" aria-hidden="true" />
                 Track Application
               </button>
             </form>
@@ -107,48 +133,67 @@ export default function TrackApplication() {
             )}
 
             <div className="trk-note">
-              <LockIcon className="trk-note-icon" />
+              <LockIcon className="trk-note-icon" aria-hidden="true" />
+
               <p>
-                Consular data is protected with 256-bit encryption. Lookup does
-                not expose sensitive personal identity information.
+                Your reference number is used to identify your tracking request.
+                Avoid sharing it publicly.
               </p>
             </div>
           </div>
 
-          {/* ================= Right: sample pipeline ================= */}
+          {/* Right: Sample Status Pipeline */}
           <div className="trk-panel">
             <div className="trk-panel-glow" aria-hidden="true" />
 
             <div className="trk-panel-head">
               <div className="trk-panel-title-wrap">
                 <span className="trk-dot" aria-hidden="true" />
-                <h3 className="trk-panel-title">Illustrative Status Pipeline</h3>
+
+                <h3 className="trk-panel-title">
+                  Illustrative Status Pipeline
+                </h3>
               </div>
+
               <span className="trk-sample-badge">Sample Workflow</span>
             </div>
 
             <ol className="trk-stages">
-              {stages.map(({ title, description, status, label, Icon }) => (
-                <li key={title} className={`trk-stage trk-stage-${status}`}>
-                  <div className="trk-stage-icon-box">
-                    <Icon className="trk-stage-icon" />
-                  </div>
-                  <div className="trk-stage-body">
-                    <div className="trk-stage-head">
-                      <h4 className="trk-stage-title">{title}</h4>
-                      <span className="trk-stage-tag">{label}</span>
+              {stages.map((stage) => {
+                const StageIcon = stage.Icon;
+
+                return (
+                  <li
+                    key={stage.title}
+                    className={`trk-stage trk-stage-${stage.status}`}
+                  >
+                    <div className="trk-stage-icon-box">
+                      <StageIcon
+                        className="trk-stage-icon"
+                        aria-hidden="true"
+                      />
                     </div>
-                    <p className="trk-stage-desc">{description}</p>
-                  </div>
-                </li>
-              ))}
+
+                    <div className="trk-stage-body">
+                      <div className="trk-stage-head">
+                        <h4 className="trk-stage-title">{stage.title}</h4>
+
+                        <span className="trk-stage-tag">{stage.label}</span>
+                      </div>
+
+                      <p className="trk-stage-desc">{stage.description}</p>
+                    </div>
+                  </li>
+                );
+              })}
             </ol>
 
             <div className="trk-panel-footer">
-              <InfoIcon className="trk-panel-footer-icon" />
+              <InfoIcon className="trk-panel-footer-icon" aria-hidden="true" />
+
               <p>
-                Illustrative representation. Real-time updates reflect actual
-                consulate submission stages.
+                This is an illustrative workflow, not an actual application
+                status. Real tracking updates require verified application data.
               </p>
             </div>
           </div>

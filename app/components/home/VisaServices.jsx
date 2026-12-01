@@ -11,31 +11,37 @@ import {
   StarCircleIcon,
 } from "../common/Icons";
 
-/* ---------- Services ka data ---------- */
+// Define the available visa services.
 const services = [
   {
     title: "Tourist Visa",
-    description: "Comprehensive vacation and family visit filings, flight reservation assistance, lodging vouchers, and appointment coordination.",
+    description:
+      "Guidance for tourism and family visit applications, including itinerary preparation, accommodation documentation, and appointment information.",
     Icon: LuggageIcon,
     featured: true,
     badge: "Most Requested",
-    points: ["Schengen, UK, US, Japan & more", "Itinerary drafting support"],
-    footerLabel: "Standard & e-Visa Coverage",
+    points: ["Schengen, UK, US, Japan & more", "Itinerary preparation support"],
+    footerLabel: "Standard & e-Visa Guidance",
     href: "/visa-services/tourist",
   },
   {
     title: "Business Visa",
-    description: "Dedicated facilitation for trade delegations, international congresses, sponsor letters, and multi-entry client meetings.",
+    description:
+      "Application guidance for business visits, trade delegations, international conferences, invitation letters, and client meetings.",
     Icon: BriefcaseIcon,
     featured: true,
-    badge: "Corporate Priority",
-    points: ["Corporate invitation checks", "Expedited filing pathways"],
-    footerLabel: "Priority Commercial Desk",
+    badge: "Corporate Services",
+    points: [
+      "Corporate invitation document guidance",
+      "Business application assistance",
+    ],
+    footerLabel: "Business Visa Guidance",
     href: "/visa-services/business",
   },
   {
     title: "Student Visa",
-    description: "Guidance for university CAS/I-20 documentation, proof of finances, tuition receipts, and consular student interview prep.",
+    description:
+      "Guidance on university admission documents, financial evidence, tuition receipts, and student visa application preparation.",
     Icon: GraduationIcon,
     footerLabel: "Undergrad & Postgrad",
     linkText: "Learn More",
@@ -43,7 +49,8 @@ const services = [
   },
   {
     title: "Work Visa",
-    description: "Employment clearances, skilled migration frameworks, labor attestations, and corporate cross-border transfers.",
+    description:
+      "Information and application guidance for employment permits, skilled migration requirements, and international work opportunities.",
     Icon: BadgeIdIcon,
     footerLabel: "Permits & Authorizations",
     linkText: "Learn More",
@@ -51,15 +58,17 @@ const services = [
   },
   {
     title: "Transit Visa",
-    description: "Fast turnarounds for stopovers, terminal switches, and short layovers exceeding airside limits in Europe, UK, and the Middle East.",
+    description:
+      "Guidance for airport transit, terminal changes, and short stopovers based on destination-specific transit requirements.",
     Icon: PlaneConnectIcon,
-    footerLabel: "Rapid Clearance",
+    footerLabel: "Transit Visa Guidance",
     linkText: "Learn More",
     href: "/visa-services/transit",
   },
   {
     title: "Visa Consultation",
-    description:"Personalized advisory sessions with senior visa specialists to address previous refusals, urgent timelines, or complex multi-leg trips.",
+    description:
+      "Personalized consultation to discuss previous refusals, application timelines, and complex international travel plans.",
     Icon: QuestionBubbleIcon,
     footerLabel: "Confidential 1-on-1",
     linkText: "Book Session",
@@ -69,73 +78,94 @@ const services = [
 
 export default function VisaServices() {
   return (
-    <section className="vs-section" id="visa-services">
+    <section
+      className="vs-section"
+      id="visa-services"
+      aria-labelledby="vs-title"
+    >
       <div className="vs-container">
-        {/* ================= Header ================= */}
+        {/* Header */}
         <div className="vs-header">
           <div>
             <span className="vs-pill">
-              <StarCircleIcon className="vs-pill-icon" />
+              <StarCircleIcon className="vs-pill-icon" aria-hidden="true" />
               Tailored Solutions
             </span>
-            <h2 className="vs-title">Visa Services</h2>
+
+            <h2 className="vs-title" id="vs-title">
+              Visa Services
+            </h2>
           </div>
+
           <p className="vs-intro">
-            Structured guidance designed around your travel intent, from
-            straightforward leisure e-Visas to intricate long-stay permits.
+            Explore visa guidance based on your travel purpose, from short-term
+            tourism to student and work visa applications.
           </p>
         </div>
 
-        {/* ================= Cards ================= */}
+        {/* Service Cards */}
         <div className="vs-grid">
-          {services.map((s) => (
-            <article
-              key={s.title}
-              className={`vs-card ${s.featured ? "vs-card-featured" : ""}`}
-            >
-              <div className="vs-card-top">
-                <div className="vs-card-head">
-                  <div className="vs-icon-box">
-                    <s.Icon className="vs-icon" />
+          {services.map((service) => {
+            const ServiceIcon = service.Icon;
+
+            return (
+              <article
+                key={service.title}
+                className={`vs-card ${
+                  service.featured ? "vs-card-featured" : ""
+                }`}
+              >
+                <div className="vs-card-top">
+                  <div className="vs-card-head">
+                    <div className="vs-icon-box">
+                      <ServiceIcon className="vs-icon" aria-hidden="true" />
+                    </div>
+
+                    {service.badge && (
+                      <span className="vs-badge">{service.badge}</span>
+                    )}
                   </div>
-                  {s.badge && <span className="vs-badge">{s.badge}</span>}
+
+                  <h3 className="vs-card-title">{service.title}</h3>
+
+                  <p className="vs-card-desc">{service.description}</p>
+
+                  {service.points && (
+                    <ul className="vs-points">
+                      {service.points.map((point) => (
+                        <li key={point}>
+                          <CheckCircleIcon
+                            className="vs-point-icon"
+                            aria-hidden="true"
+                          />
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
 
-                <h3 className="vs-card-title">{s.title}</h3>
-                <p className="vs-card-desc">{s.description}</p>
+                <div className="vs-card-footer">
+                  <span className="vs-footer-label">{service.footerLabel}</span>
 
-                {s.points && (
-                  <ul className="vs-points">
-                    {s.points.map((p) => (
-                      <li key={p}>
-                        <CheckCircleIcon className="vs-point-icon" />
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-
-              <div className="vs-card-footer">
-                <span className="vs-footer-label">{s.footerLabel}</span>
-
-                {s.featured ? (
-                  <Link
-                    href={s.href}
-                    className="vs-round-btn"
-                    aria-label={`Explore ${s.title}`}
-                  >
-                    <ArrowIcon className="vs-round-icon" />
-                  </Link>
-                ) : (
-                  <Link href={s.href} className="vs-link">
-                    {s.linkText}
-                    <ArrowIcon className="vs-link-icon" />
-                  </Link>
-                )}
-              </div>
-            </article>
-          ))}
+                  {service.featured ? (
+                    <Link
+                      href={service.href}
+                      className="vs-round-btn"
+                      aria-label={`Explore ${service.title}`}
+                    >
+                      <ArrowIcon className="vs-round-icon" aria-hidden="true" />
+                    </Link>
+                  ) : (
+                    <Link href={service.href} className="vs-link">
+                      {service.linkText}
+                      <ArrowIcon className="vs-link-icon" aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

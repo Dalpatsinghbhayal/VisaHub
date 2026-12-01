@@ -2,8 +2,8 @@
 
 /* =====================================================
    GLOBAL BASE STYLES
-   Poori site par lagte hain. Component ki CSS
-   app/styles/components.css me hai.
+   These styles apply throughout the website.
+   Component-specific CSS is maintained separately.
    ===================================================== */
 
 *,
@@ -12,13 +12,15 @@
   box-sizing: border-box;
 }
 
+/* HTML base styles */
 html {
-  color-scheme: light; 
+  color-scheme: light;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Body base styles */
 body {
   margin: 0;
   min-height: 100vh;
@@ -27,29 +29,32 @@ body {
   font-family: var(--font-inter), sans-serif;
 }
 
+/* Image and SVG defaults */
 img,
 svg {
   display: block;
   max-width: 100%;
 }
 
+/* Form element font inheritance */
 button,
 input,
 select {
   font: inherit;
 }
 
-/* Keyboard se navigate karne walon ke liye saaf focus ring */
+/* Accessible keyboard focus indicator */
 :focus-visible {
   outline: 2px solid #215a7d;
   outline-offset: 2px;
 }
 
-/* Jo users kam animation chahte hain */
+/* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {

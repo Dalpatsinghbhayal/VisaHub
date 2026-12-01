@@ -28,19 +28,35 @@ export default function Navbar() {
 
   // Check whether the current navigation link is active
   const isActive = (href) => {
-    if (!mounted) return false;
+    if (!mounted || !pathname) return false;
 
-    return href === "/" ? pathname === "/" : pathname.startsWith(href);
+    if (href === "/") {
+      return pathname === "/";
+    }
+
+    return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   // Close the mobile navigation menu
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
+  // Close the mobile menu when the route changes
+  useEffect(() => {
+    closeMenu();
+  }, [pathname]);
 
   return (
     <header className="nav-header">
       <div className="nav-container">
         {/* Website Logo */}
-        <Link href="/" className="nav-logo" onClick={closeMenu}>
+        <Link
+          href="/"
+          className="nav-logo"
+          onClick={closeMenu}
+          aria-label="Visa Hub Home"
+        >
           <Image
             src="/img/logo.png"
             alt="Visa Hub"
@@ -54,8 +70,9 @@ export default function Navbar() {
         <button
           type="button"
           className={`nav-hamburger ${menuOpen ? "nav-hamburger-open" : ""}`}
-          aria-label="Toggle menu"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
+          aria-controls="main-navigation"
           onClick={() => setMenuOpen((prev) => !prev)}
         >
           <span />
@@ -65,7 +82,7 @@ export default function Navbar() {
 
         {/* Navigation Links and Apply Button */}
         <div className={`nav-menu ${menuOpen ? "nav-menu-open" : ""}`}>
-          <nav aria-label="Main navigation">
+          <nav id="main-navigation" aria-label="Main navigation">
             <ul className="nav-links">
               {navLinks.map((link) => {
                 const active = isActive(link.href);

@@ -1,73 +1,95 @@
-import { ChecklistIcon,  FileUploadIcon, GlobeSearchIcon, HeadsetIcon,} from "../common/Icons";
+import {
+  ChecklistIcon,
+  FileUploadIcon,
+  GlobeSearchIcon,
+  HeadsetIcon,
+} from "../common/Icons";
 
-/* ---------- Steps ka data ---------- */
+// Define the steps displayed in the process section.
 const steps = [
   {
     number: "01",
     title: "Select Destination",
     description:
-      "Choose your travel destination and nationality to reveal exact requirements, fees, and photo guidelines.",
+      "Choose your travel destination and nationality to explore relevant requirements, fees, and photo guidelines.",
     Icon: GlobeSearchIcon,
   },
   {
     number: "02",
     title: "Choose Visa Type",
     description:
-      "Filter between tourist, corporate business, higher education, or transit based on your itinerary.",
+      "Explore tourist, business, student, or transit visa categories based on your travel purpose.",
     Icon: ChecklistIcon,
-    featured: true, // highlight this step
+    featured: true,
   },
   {
     number: "03",
     title: "Check & Apply",
     description:
-      "Review your personalized document checklist, fill in standardized forms, and upload required credentials.",
+      "Review the relevant document checklist, complete the required forms, and prepare your supporting documents.",
     Icon: FileUploadIcon,
   },
   {
     number: "04",
     title: "Consular Assistance",
     description:
-      "Receive expert pre-verification, biometrics slot scheduling assistance, and live status milestone updates.",
+      "Get guidance with application preparation, biometrics appointments where applicable, and application status updates where available.",
     Icon: HeadsetIcon,
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section className="hiw-section" id="how-it-works">
+    <section
+      className="hiw-section"
+      id="how-it-works"
+      aria-labelledby="hiw-title"
+    >
       <div className="hiw-container">
-        {/* ================= Header ================= */}
+        {/* Header */}
         <div className="hiw-header">
           <span className="hiw-pill">
             <span className="hiw-pill-dot" aria-hidden="true" />
             Connected Process Flow
           </span>
-          <h2 className="hiw-title">How It Works</h2>
+
+          <h2 className="hiw-title" id="hiw-title">
+            How It Works
+          </h2>
+
           <p className="hiw-intro">
-            From initial passport check to official consulate lodgement, every
-            phase is engineered for accuracy and clarity.
+            Follow a clear process from selecting your destination to preparing
+            your visa application.
           </p>
         </div>
 
-        {/* ================= Steps ================= */}
+        {/* Process Steps */}
         <div className="hiw-steps-wrap">
           <div className="hiw-line" aria-hidden="true" />
 
           <ol className="hiw-steps">
-            {steps.map(({ number, title, description, Icon, featured }) => (
-              <li
-                key={number}
-                className={`hiw-step ${featured ? "hiw-step-featured" : ""}`}
-              >
-                <div className="hiw-icon-box">
-                  <Icon className="hiw-icon" />
-                </div>
-                <span className="hiw-badge">Step {number}</span>
-                <h3 className="hiw-step-title">{title}</h3>
-                <p className="hiw-step-desc">{description}</p>
-              </li>
-            ))}
+            {steps.map((step) => {
+              const StepIcon = step.Icon;
+
+              return (
+                <li
+                  key={step.number}
+                  className={`hiw-step ${
+                    step.featured ? "hiw-step-featured" : ""
+                  }`}
+                >
+                  <div className="hiw-icon-box">
+                    <StepIcon className="hiw-icon" aria-hidden="true" />
+                  </div>
+
+                  <span className="hiw-badge">Step {step.number}</span>
+
+                  <h3 className="hiw-step-title">{step.title}</h3>
+
+                  <p className="hiw-step-desc">{step.description}</p>
+                </li>
+              );
+            })}
           </ol>
         </div>
       </div>

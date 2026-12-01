@@ -10,16 +10,16 @@ import {
 
 export default function AboutHero() {
   return (
-    <section className="about-hero">
+    <section className="about-hero" aria-labelledby="about-hero-title">
       <div className="about-container about-hero-grid">
-        {/* ---------- Left: text ---------- */}
+        {/* Left Section: Hero Content */}
         <div className="about-hero-left">
           <span className="about-tag">
-            <span className="about-tag-dot" />
+            <span className="about-tag-dot" aria-hidden="true" />
             About The Visa Hub
           </span>
 
-          <h1 className="about-hero-title">
+          <h1 id="about-hero-title" className="about-hero-title">
             Making International <br />
             Travel <span className="about-text-blue">More Accessible.</span>
           </h1>
@@ -30,36 +30,40 @@ export default function AboutHero() {
             assistance together in one convenient platform.
           </p>
 
+          {/* Hero Action Buttons */}
           <div className="about-hero-buttons">
             <Link href="/visa-services" className="about-btn-yellow">
               Explore Our Services
-              <ArrowIcon className="about-btn-icon" />
+              <ArrowIcon className="about-btn-icon" aria-hidden="true" />
             </Link>
+
             <Link href="/contact" className="about-btn-grey">
               Contact Our Team
             </Link>
           </div>
 
+          {/* Trust and Service Highlights */}
           <ul className="about-trust">
             <li>
-              <BadgeCheckIcon className="about-trust-icon" />
+              <BadgeCheckIcon className="about-trust-icon" aria-hidden="true" />
               Trusted Consular Guidance
             </li>
+
             <li>
-              <ListCheckIcon className="about-trust-icon" />
+              <ListCheckIcon className="about-trust-icon" aria-hidden="true" />
               Structured Checklists
             </li>
+
             <li>
-              <GlobeIcon className="about-trust-icon" />
+              <GlobeIcon className="about-trust-icon" aria-hidden="true" />
               Worldwide Travel Reach
             </li>
           </ul>
         </div>
 
-        {/* ---------- Right: photo + floating card ---------- */}
+        {/* Right Section: Hero Image and Floating Card */}
         <div className="about-hero-right">
           <div className="about-hero-photo">
-            {/* Photo: public/img/about/hero.jpg */}
             <Image
               src="/img/about/hero.jpg"
               alt="Traveller with boarding pass in an airport lounge"
@@ -68,18 +72,25 @@ export default function AboutHero() {
               className="about-cover"
               priority
             />
-            <div className="about-hero-photo-shade" />
+
+            <div className="about-hero-photo-shade" aria-hidden="true" />
           </div>
 
+          {/* Floating Assurance Card */}
           <div className="about-hero-badge">
             <div className="about-hero-badge-icon">
-              <ShieldIcon className="about-icon-20" />
+              <ShieldIcon className="about-icon-20" aria-hidden="true" />
             </div>
+
             <div>
               <p className="about-hero-badge-small">Official Visa Assistance</p>
-              <p className="about-hero-badge-title">Consular Pre-Verification</p>
+
+              <p className="about-hero-badge-title">
+                Consular Pre-Verification
+              </p>
+
               <p className="about-hero-badge-status">
-                <span className="about-green-dot" />
+                <span className="about-green-dot" aria-hidden="true" />
                 Real-time Requirements Synchronized
               </p>
             </div>

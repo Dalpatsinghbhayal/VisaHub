@@ -12,7 +12,7 @@ import {
 } from "../common/Icons";
 import { regions } from "./data";
 
-// data.js me icon ka naam hai, yahan us naam se icon milta hai
+// Map region icon names to their corresponding components.
 const icons = {
   castle: CastleIcon,
   pagoda: PagodaIcon,
@@ -23,39 +23,52 @@ const icons = {
   mountain: MountainIcon,
 };
 
+const toSlug = (value) => value.toLowerCase().trim().replace(/\s+/g, "-");
+
 export default function DestRegions() {
   return (
-    <section className="dest-regions">
+    <section className="dest-regions" aria-labelledby="dest-regions-title">
       <div className="dest-container-wide">
         <p className="dest-eyebrow dest-with-icon">
-          <GlobeSearchIcon className="dest-icon-14" />
+          <GlobeSearchIcon className="dest-icon-14" aria-hidden="true" />
           Regional Gateways
         </p>
-        <h2 className="dest-h2">Explore the World by Region.</h2>
+
+        <h2 className="dest-h2" id="dest-regions-title">
+          Explore the World by Region.
+        </h2>
+
         <p className="dest-intro">
-          Select a global region to explore standardized requirements, unified
-          border pacts, and regional embassy procedures.
+          Explore destinations by region and discover relevant visa
+          requirements, travel guidelines, and application information.
         </p>
 
         <div className="dest-reg-grid">
-          {regions.map((r) => {
-            const Icon = icons[r.icon];
+          {regions.map((region) => {
+            const RegionIcon = icons[region.icon];
+
             return (
-              <article key={r.name} className="dest-reg-card">
+              <article key={region.name} className="dest-reg-card">
                 <div className="dest-reg-top">
                   <div className="dest-reg-icon">
-                    <Icon className="dest-icon-22" />
+                    {RegionIcon ? (
+                      <RegionIcon className="dest-icon-22" aria-hidden="true" />
+                    ) : null}
                   </div>
-                  <span className="dest-reg-count">{r.count}</span>
+
+                  <span className="dest-reg-count">{region.count}</span>
                 </div>
-                <h3 className="dest-reg-title">{r.name}</h3>
-                <p className="dest-reg-text">{r.text}</p>
+
+                <h3 className="dest-reg-title">{region.name}</h3>
+
+                <p className="dest-reg-text">{region.text}</p>
+
                 <Link
-                  href={`/destinations/region/${r.name.toLowerCase().replace(/ /g, "-")}`}
+                  href={`/destinations/region/${toSlug(region.name)}`}
                   className="dest-reg-link"
                 >
                   Explore Region
-                  <ArrowIcon className="dest-icon-12" />
+                  <ArrowIcon className="dest-icon-12" aria-hidden="true" />
                 </Link>
               </article>
             );

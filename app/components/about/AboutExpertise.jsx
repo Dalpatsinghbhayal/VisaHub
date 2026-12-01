@@ -8,6 +8,7 @@ import {
   ListCheckIcon,
 } from "../common/Icons";
 
+// Define the available visa guidance services
 const services = [
   {
     number: "01",
@@ -37,27 +38,37 @@ const services = [
 
 export default function AboutExpertise() {
   return (
-    <section className="about-expertise">
+    <section
+      className="about-expertise"
+      aria-labelledby="about-expertise-title"
+    >
       <div className="about-container">
+        {/* Section Introduction */}
         <p className="about-eyebrow">What We Do Best</p>
-        <h2 className="about-h2">Visa Guidance That Makes Every Step Clearer.</h2>
+
+        <h2 id="about-expertise-title" className="about-h2">
+          Visa Guidance That Makes Every Step Clearer.
+        </h2>
 
         <div className="about-exp-grid">
-          {/* ---------- Left: blue panel ---------- */}
+          {/* Left Section: Service Information */}
           <div className="about-exp-panel">
             <div>
               <span className="about-exp-tag">
-                <BadgeCheckIcon className="about-icon-14" />
+                <BadgeCheckIcon className="about-icon-14" aria-hidden="true" />
                 Proprietary Methodology
               </span>
+
               <h3 className="about-exp-title">
                 Structured Consular Assistance Framework
               </h3>
+
               <p className="about-exp-text">
                 Visa applications fail most often due to misaligned document
                 formatting, mismatched booking proofs, and outdated embassy
                 requirement forms.
               </p>
+
               <p className="about-exp-text">
                 Our four-tier evaluation process cross-references official
                 jurisdictional mandates to ensure your application submission is
@@ -65,32 +76,46 @@ export default function AboutExpertise() {
               </p>
             </div>
 
+            {/* Service Accuracy and Workflow Link */}
             <div className="about-exp-bottom">
               <div>
                 <p className="about-exp-number">99.4%</p>
-                <p className="about-exp-number-label">Pre-submission Accuracy</p>
+                <p className="about-exp-number-label">
+                  Pre-submission Accuracy
+                </p>
               </div>
+
               <Link href="/how-it-works" className="about-exp-btn">
                 View Workflow
-                <ArrowIcon className="about-icon-14" />
+                <ArrowIcon className="about-icon-14" aria-hidden="true" />
               </Link>
             </div>
           </div>
 
-          {/* ---------- Right: 4 cards ---------- */}
+          {/* Right Section: Service Cards */}
           <div className="about-exp-cards">
-            {services.map((item) => (
-              <article key={item.number} className="about-exp-card">
-                <div className="about-exp-card-top">
-                  <div className="about-exp-icon">
-                    <item.Icon className="about-icon-18" />
+            {services.map((item) => {
+              const ServiceIcon = item.Icon;
+
+              return (
+                <article key={item.number} className="about-exp-card">
+                  <div className="about-exp-card-top">
+                    <div className="about-exp-icon">
+                      <ServiceIcon
+                        className="about-icon-18"
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                    <span className="about-exp-card-number">{item.number}</span>
                   </div>
-                  <span className="about-exp-card-number">{item.number}</span>
-                </div>
-                <h4 className="about-exp-card-title">{item.title}</h4>
-                <p className="about-exp-card-text">{item.text}</p>
-              </article>
-            ))}
+
+                  <h4 className="about-exp-card-title">{item.title}</h4>
+
+                  <p className="about-exp-card-text">{item.text}</p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>

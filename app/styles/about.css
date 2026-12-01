@@ -1,17 +1,17 @@
 /* =====================================================
-   ABOUT US PAGE —  
-   app/about/page.jsx.
-  all  classes "about-" 
+   ABOUT US PAGE
+   File: app/about/page.jsx
+   All CSS classes use the "about-" prefix.
 
    Sections:
-   1. Hero            5. Expertise
-   2. Story           6. Advantage
-   3. Mission         7. Commitment
-   4. Global Reach    8. CTA
-   ===================================================== */
-
-/* =====================================================
-   COMMON
+   1. Hero
+   2. Story
+   3. Mission
+   4. Global Reach
+   5. Expertise
+   6. Advantage
+   7. Commitment
+   8. Call to Action (CTA)
    ===================================================== */
 .about-container {
   max-width: 1280px;

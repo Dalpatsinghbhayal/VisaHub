@@ -23,18 +23,29 @@ const points = [
 
 export default function AboutAdvantage() {
   return (
-    <section className="about-advantage">
+    <section
+      className="about-advantage"
+      aria-labelledby="about-advantage-title"
+    >
       <div className="about-container">
+        {/* Section Introduction */}
         <p className="about-eyebrow">The Advantage</p>
-        <h2 className="about-h2 about-advantage-title">
+
+        <h2
+          id="about-advantage-title"
+          className="about-h2 about-advantage-title"
+        >
           More Clarity. Better Guidance. Greater Confidence.
         </h2>
 
+        {/* Advantage Cards */}
         <div className="about-adv-grid">
           {points.map((item) => (
             <article key={item.number} className="about-adv-card">
               <p className="about-adv-number">{item.number}</p>
+
               <h3 className="about-adv-title">{item.title}</h3>
+
               <p className="about-adv-text">{item.text}</p>
             </article>
           ))}

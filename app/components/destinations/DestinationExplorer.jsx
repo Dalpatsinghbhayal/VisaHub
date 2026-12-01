@@ -5,8 +5,6 @@ import SearchPanel from "./SearchPanel";
 import DestDirectory from "./DestDirectory";
 import { countries } from "./data";
 
-
-
 const emptyFilters = {
   search: "",
   region: "All Regions",
@@ -15,33 +13,35 @@ const emptyFilters = {
 };
 
 export default function DestinationExplorer({ children }) {
- 
   const [form, setForm] = useState(emptyFilters);
-  
   const [applied, setApplied] = useState(emptyFilters);
- 
   const [quickSearch, setQuickSearch] = useState("");
 
   const applyFilters = () => {
-    setApplied(form);
-    document.getElementById("directory")?.scrollIntoView({ behavior: "smooth" });
+    setApplied({ ...form });
+    document.getElementById("directory")?.scrollIntoView({
+      behavior: "smooth",
+    });
   };
 
   const clearFilters = () => {
-    setForm(emptyFilters);
-    setApplied(emptyFilters);
+    setForm({ ...emptyFilters });
+    setApplied({ ...emptyFilters });
     setQuickSearch("");
   };
 
   const searchText = (quickSearch || applied.search).trim().toLowerCase();
 
-  const filteredCountries = countries.filter((c) => {
-    const matchSearch = c.name.toLowerCase().includes(searchText);
+  const filteredCountries = countries.filter((country) => {
+    const matchSearch = country.name.toLowerCase().includes(searchText);
+
     const matchRegion =
-      applied.region === "All Regions" || c.region === applied.region;
+      applied.region === "All Regions" || country.region === applied.region;
+
     const matchCategory =
       applied.category === "All Visa Types" ||
-      c.categories.includes(applied.category);
+      country.categories?.includes(applied.category);
+
     return matchSearch && matchRegion && matchCategory;
   });
 
@@ -58,11 +58,7 @@ export default function DestinationExplorer({ children }) {
         applied={applied}
         onApply={applyFilters}
         onClear={clearFilters}
-        resultText={
-          isFiltered
-            ? `Showing ${filteredCountries.length} destinations`
-            : "Showing 70+ destinations"
-        }
+        resultText={`Showing ${filteredCountries.length} destinations`}
       />
 
       {children}
