@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { getPrefetchSetting } from "../../lib/routes";
 import {
   ArrowIcon,
   CheckCircleIcon,
@@ -47,7 +48,11 @@ export default function DestHelp() {
             </ul>
 
             <div className="dest-help-buttons">
-              <Link href="/contact" className="dest-btn-yellow">
+              <Link
+                href="/contact"
+                prefetch={getPrefetchSetting("/contact")}
+                className="dest-btn-yellow"
+              >
                 Speak to a Specialist
                 <MessageIcon className="dest-icon-16" aria-hidden="true" />
               </Link>

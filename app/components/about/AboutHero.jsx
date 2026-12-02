@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { getPrefetchSetting } from "../../lib/routes";
 import {
   ArrowIcon,
   BadgeCheckIcon,
@@ -37,7 +38,11 @@ export default function AboutHero() {
               <ArrowIcon className="about-btn-icon" aria-hidden="true" />
             </Link>
 
-            <Link href="/contact" className="about-btn-grey">
+            <Link
+              href="/contact"
+              prefetch={getPrefetchSetting("/contact")}
+              className="about-btn-grey"
+            >
               Contact Our Team
             </Link>
           </div>

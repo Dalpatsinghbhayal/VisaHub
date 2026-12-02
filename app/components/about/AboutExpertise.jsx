@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getPrefetchSetting } from "../../lib/routes";
 import {
   ArrowIcon,
   BadgeCheckIcon,
@@ -85,7 +86,11 @@ export default function AboutExpertise() {
                 </p>
               </div>
 
-              <Link href="/how-it-works" className="about-exp-btn">
+              <Link
+                href="/how-it-works"
+                prefetch={getPrefetchSetting("/how-it-works")}
+                className="about-exp-btn"
+              >
                 View Workflow
                 <ArrowIcon className="about-icon-14" aria-hidden="true" />
               </Link>

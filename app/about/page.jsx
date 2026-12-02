@@ -10,7 +10,7 @@ import AboutCommitment from "../components/about/AboutCommitment";
 import AboutCTA from "../components/about/AboutCTA";
 
 export const metadata = {
-  title: "About Us | VisaHub",
+  title: "About Us",
   description:
     "The Visa Hub simplifies the visa journey with destination information, application guidance, and professional assistance in one place.",
 };

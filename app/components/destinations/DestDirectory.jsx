@@ -1,3 +1,4 @@
+import { memo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -7,12 +8,13 @@ import {
   RefreshIcon,
   SearchIcon,
 } from "../common/Icons";
+import { getPrefetchSetting } from "../../lib/routes";
 
 // Convert country names into URL-friendly slugs
 const toSlug = (name) => name.toLowerCase().trim().replace(/\s+/g, "-");
 
 // Destination Directory Component
-export default function DestDirectory({
+function DestDirectory({
   countries = [],
   quickSearch,
   setQuickSearch,
@@ -112,6 +114,7 @@ export default function DestDirectory({
 
                   <Link
                     href={`/destinations/${toSlug(c.name)}`}
+                    prefetch={getPrefetchSetting(`/destinations/${toSlug(c.name)}`)}
                     className="dest-dir-link"
                     aria-label={`Explore visa options for ${c.name}`}
                   >
@@ -138,10 +141,14 @@ export default function DestDirectory({
 
           <p>
             Need assistance with an unlisted sovereign jurisdiction?{" "}
-            <Link href="/contact">Contact Consular Desk</Link>
+            <Link href="/contact" prefetch={getPrefetchSetting("/contact")}>
+              Contact Consular Desk
+            </Link>
           </p>
         </div>
       </div>
     </section>
   );
 }
+
+export default memo(DestDirectory);

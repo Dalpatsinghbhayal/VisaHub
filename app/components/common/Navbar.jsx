@@ -1,51 +1,29 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-
-const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Explore Destinations", href: "/destinations" },
-  { label: "Visa Services", href: "/visa-services" },
-  { label: "How It Works", href: "/how-it-works" },
-  { label: "Blogs", href: "/blogs" },
-  { label: "Contact", href: "/contact" },
-];
+import { NAV_LINKS, getPrefetchSetting } from "../../lib/routes";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const [openForPath, setOpenForPath] = useState(null);
 
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  // Check whether the component has mounted in the browser
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const menuOpen = openForPath === pathname;
 
   // Check whether the current navigation link is active
   const isActive = (href) => {
-    if (!mounted || !pathname) return false;
-
-    if (href === "/") {
-      return pathname === "/";
-    }
-
+    if (!pathname) return false;
+    if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
-  // Close the mobile navigation menu
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
+  const closeMenu = () => setOpenForPath(null);
 
-  // Close the mobile menu when the route changes
-  useEffect(() => {
-    closeMenu();
-  }, [pathname]);
+  const toggleMenu = () => {
+    setOpenForPath((prev) => (prev === pathname ? null : pathname));
+  };
 
   return (
     <header className="nav-header">
@@ -73,7 +51,7 @@ export default function Navbar() {
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           aria-controls="main-navigation"
-          onClick={() => setMenuOpen((prev) => !prev)}
+          onClick={toggleMenu}
         >
           <span />
           <span />
@@ -84,13 +62,14 @@ export default function Navbar() {
         <div className={`nav-menu ${menuOpen ? "nav-menu-open" : ""}`}>
           <nav id="main-navigation" aria-label="Main navigation">
             <ul className="nav-links">
-              {navLinks.map((link) => {
+              {NAV_LINKS.map((link) => {
                 const active = isActive(link.href);
 
                 return (
                   <li key={link.href}>
                     <Link
                       href={link.href}
+                      prefetch={getPrefetchSetting(link.href)}
                       className={`nav-link ${active ? "nav-active" : ""}`}
                       aria-current={active ? "page" : undefined}
                       onClick={closeMenu}
@@ -104,7 +83,12 @@ export default function Navbar() {
           </nav>
 
           {/* Apply for Visa Button */}
-          <Link href="/apply" className="nav-apply-btn" onClick={closeMenu}>
+          <Link
+            href="/apply"
+            prefetch={getPrefetchSetting("/apply")}
+            className="nav-apply-btn"
+            onClick={closeMenu}
+          >
             Apply for Visa
           </Link>
         </div>

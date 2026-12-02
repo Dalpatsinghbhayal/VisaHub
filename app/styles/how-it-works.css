@@ -1,0 +1,1390 @@
+/* =====================================================
+   HOW IT WORKS PAGE — all styles for /how-it-works
+   Imported once in app/how-it-works/page.jsx.
+   Every class starts with "how-" so nothing clashes
+   with other pages.
+
+   Sections (top to bottom):
+   1. Hero            5. Tracker (dark)
+   2. Six Steps       6. Essentials
+   3. Requirements    7. FAQ
+   4. Support         8. CTA (dark)
+   ===================================================== */
+/* =====================================================
+   SHARED
+   ===================================================== */
+.how-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+
+.how-eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #004262;
+}
+
+.how-h2 {
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 44px;
+  letter-spacing: -0.9px;
+  color: #191c1e;
+}
+
+.how-h2-left {
+  max-width: 560px;
+}
+
+.how-intro {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: #41474e;
+}
+
+.how-center-head {
+  max-width: 672px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.how-cover {
+  object-fit: cover;
+}
+
+/* Visually hidden but still read by screen readers */
+.how-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Icon sizes */
+.how-icon-10 { width: 10px; height: 10px; flex-shrink: 0; }
+.how-icon-12 { width: 12px; height: 12px; flex-shrink: 0; }
+.how-icon-14 { width: 14px; height: 14px; flex-shrink: 0; }
+.how-icon-16 { width: 16px; height: 16px; flex-shrink: 0; }
+.how-icon-18 { width: 18px; height: 18px; flex-shrink: 0; }
+.how-icon-20 { width: 20px; height: 20px; flex-shrink: 0; }
+.how-icon-22 { width: 22px; height: 22px; flex-shrink: 0; }
+
+/* Buttons */
+.how-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.28px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.how-btn:hover { transform: translateY(-1px); }
+
+.how-btn-yellow { background: #ffba31; color: #271900; }
+.how-btn-yellow:hover { background: #f6ab14; }
+
+.how-btn-white {
+  background: #ffffff;
+  color: #191c1e;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.how-btn-white:hover { background: #f2f4f6; }
+
+.how-btn-ghost { color: #ffffff; }
+.how-btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+
+/* =====================================================
+   1. HERO
+   ===================================================== */
+.how-hero {
+  padding: 64px 0;
+  background: #f8f9fb;
+}
+
+.how-hero-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.how-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+  padding: 4px 14px;
+  background: #cfe5fa;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #191c1e;
+}
+
+.how-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #004262;
+}
+
+.how-hero-title {
+  max-width: 600px;
+  margin: 0 0 20px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 54px;
+  font-weight: 600;
+  line-height: 66px;
+  letter-spacing: -1.6px;
+  color: #191c1e;
+}
+
+/* "Made Simple." — italic serif accent.
+   A system serif is used so no extra font file is downloaded. */
+.how-serif {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: #004262;
+}
+
+.how-hero-text {
+  max-width: 580px;
+  margin: 0 0 28px;
+  font-size: 18px;
+  line-height: 29.25px;
+  color: #41474e;
+}
+
+.how-hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.how-hero-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 24px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: #41474e;
+}
+
+.how-hero-note svg {
+  color: #004262;
+}
+
+.how-hero-right {
+  position: relative;
+}
+
+.how-hero-photo {
+  position: relative;
+  height: 440px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e6e8ea;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.how-hero-badge {
+  position: absolute;
+  left: 24px;
+  bottom: -16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px -8px rgba(15, 44, 63, 0.25);
+}
+
+.how-hero-badge-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: #215a7d;
+  border-radius: 4px;
+  color: #ffffff;
+}
+
+.how-hero-badge-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #004262;
+}
+
+.how-hero-badge-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #191c1e;
+}
+
+/* =====================================================
+   2. SIX STEPS
+   ===================================================== */
+.how-steps {
+  padding: 64px 0;
+  background: #ffffff;
+  scroll-margin-top: 80px;
+}
+
+.how-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how-step {
+  display: flex;
+  flex-direction: column;
+  min-height: 332px;
+  padding: 24px;
+  background: #f2f4f6;
+  border-radius: 8px;
+}
+
+.how-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.how-step-number {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 44px;
+  letter-spacing: -0.9px;
+  color: #b3c9dd;
+}
+
+.how-step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #ffffff;
+  border-radius: 4px;
+  color: #004262;
+}
+
+.how-step-title {
+  margin: 12px 0 6px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 26px;
+  color: #191c1e;
+}
+
+.how-step-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 23px;
+  letter-spacing: 0.07px;
+  color: #41474e;
+}
+
+.how-step-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.28px;
+  color: #004262;
+  text-decoration: none;
+  align-self: flex-start;
+}
+
+.how-step-link:hover {
+  text-decoration: underline;
+}
+
+/* ----- small preview widgets inside the step cards ----- */
+.how-widget {
+  margin: 16px 0 0;
+  padding: 8px 10px;
+  background: #ffffff;
+  border-radius: 4px;
+  list-style: none;
+}
+
+.how-widget-label {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #191c1e;
+}
+
+.how-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.how-chip {
+  padding: 2px 8px;
+  background: #eceef0;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: 0.5px;
+  color: #41474e;
+}
+
+.how-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.how-cat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  background: #eceef0;
+  border-radius: 2px;
+  font-size: 10px;
+  color: #41474e;
+}
+
+.how-cat svg {
+  color: #004262;
+}
+
+.how-check-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #191c1e;
+}
+
+.how-check-list li > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.how-check-list svg {
+  color: #004262;
+}
+
+.how-check-state {
+  text-transform: uppercase;
+  color: #004262;
+}
+
+.how-quality {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.how-quality > svg:first-child {
+  color: #004262;
+}
+
+.how-quality-title {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #191c1e;
+}
+
+.how-quality-sub {
+  display: block;
+  font-size: 9.5px;
+  color: #41474e;
+}
+
+.how-quality-tick {
+  margin-left: auto;
+  color: #004262;
+}
+
+.how-progress-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #191c1e;
+}
+
+.how-progress-value {
+  font-weight: 700;
+  color: #004262;
+}
+
+.how-progress-bar {
+  height: 5px;
+  border-radius: 3px;
+  background: #004262;
+}
+
+.how-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.how-status-ref {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #191c1e;
+}
+
+.how-status-sub {
+  display: block;
+  font-size: 9.5px;
+  color: #41474e;
+}
+
+.how-status-badge {
+  padding: 3px 8px;
+  background: #ffdeab;
+  border-radius: 2px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #271900;
+}
+
+/* =====================================================
+   3. REQUIREMENTS
+   ===================================================== */
+.how-req {
+  padding: 64px 0;
+  background: #f2f4f6;
+}
+
+.how-eyebrow-left {
+  text-align: left;
+}
+
+.how-req-title {
+  margin-bottom: 40px;
+}
+
+.how-req-grid {
+  display: grid;
+  grid-template-columns: 462px 1fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.how-matrix {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.how-matrix-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: #004262;
+}
+
+.how-matrix-title {
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #191c1e;
+}
+
+.how-matrix-sub {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #41474e;
+}
+
+.how-matrix-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how-matrix-list li {
+  padding: 10px 14px 10px 10px;
+  background: #f2f4f6;
+  border-radius: 2px;
+}
+
+.how-matrix-item-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #191c1e;
+}
+
+.how-matrix-item-title svg {
+  color: #004262;
+}
+
+.how-matrix-item-text {
+  margin: 2px 0 0 24px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  letter-spacing: 0.4px;
+  color: #41474e;
+}
+
+.how-matrix-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: auto 0 0;
+  padding-top: 24px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.4px;
+  color: #526778;
+}
+
+.how-req-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.how-req-card {
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.how-req-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.66px;
+  text-transform: uppercase;
+  color: #004262;
+}
+
+.how-req-card-title {
+  margin: 4px 0 8px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 26px;
+  color: #191c1e;
+}
+
+.how-req-card-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 23px;
+  color: #41474e;
+}
+
+/* =====================================================
+   4. SUPPORT (our role)
+   ===================================================== */
+.how-support {
+  padding: 64px 0;
+  background: #ffffff;
+}
+
+.how-support-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.how-support-text {
+  margin: 12px 0 24px;
+  font-size: 16px;
+  line-height: 24px;
+  color: #41474e;
+}
+
+.how-support-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.how-support-card {
+  padding: 16px;
+  background: #f2f4f6;
+  border-radius: 8px;
+}
+
+.how-support-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #cfe5fa;
+  border-radius: 4px;
+  color: #004262;
+}
+
+.how-support-title {
+  margin: 8px 0 2px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+  color: #191c1e;
+}
+
+.how-support-card-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: #41474e;
+}
+
+.how-support-notice {
+  margin: 16px 0 0;
+  padding: 16px;
+  background: #eceef0;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.4px;
+  color: #41474e;
+}
+
+.how-support-notice strong {
+  color: #191c1e;
+}
+
+.how-support-right {
+  position: relative;
+}
+
+.how-support-photo {
+  position: relative;
+  height: 460px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e6e8ea;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.how-support-badge {
+  position: absolute;
+  right: 24px;
+  bottom: -24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 10px 25px -8px rgba(15, 44, 63, 0.25);
+}
+
+.how-support-badge-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #ffdeab;
+  border-radius: 4px;
+  color: #724f00;
+}
+
+.how-support-badge-title {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #191c1e;
+}
+
+.how-support-badge-sub {
+  display: block;
+  font-size: 11px;
+  color: #41474e;
+}
+
+/* =====================================================
+   5. TRACKER (dark section)
+   ===================================================== */
+.how-track {
+  padding: 64px 0;
+  background: #0e2436;
+  scroll-margin-top: 80px;
+}
+
+.how-track-grid {
+  display: grid;
+  grid-template-columns: 1fr 560px;
+  gap: 64px;
+  align-items: center;
+}
+
+.how-track-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: #153f5b;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #cfe5fa;
+}
+
+.how-track-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9dd0f9;
+}
+
+.how-track-title {
+  margin: 12px 0 8px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 44px;
+  letter-spacing: -0.9px;
+  color: #ffffff;
+}
+
+.how-track-text {
+  max-width: 530px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 26px;
+  color: #a4b3c2;
+}
+
+.how-track-form {
+  display: flex;
+  gap: 8px;
+  max-width: 448px;
+  margin-top: 36px;
+  padding: 8px;
+  background: #1a2f40;
+  border-radius: 4px;
+}
+
+.how-track-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 16px;
+  background: #2e4252;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  color: #e5e7e9;
+}
+
+.how-track-input::placeholder {
+  color: #c3ccd5;
+}
+
+.how-track-input:focus {
+  outline: none;
+  border-color: #ffba31;
+}
+
+/* Browser-native validation: red border when the format is wrong */
+.how-track-input:user-invalid {
+  border-color: #f87171;
+}
+
+.how-track-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 24px;
+  background: #ffba31;
+  border: none;
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #271900;
+  cursor: pointer;
+}
+
+.how-track-btn:hover {
+  background: #f6ab14;
+}
+
+.how-track-hint {
+  max-width: 540px;
+  margin: 8px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.3px;
+  color: #8492a1;
+}
+
+/* ----- sample file card ----- */
+.how-file {
+  padding: 24px;
+  background: #101a2d;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.how-file-ref {
+  padding: 16px;
+  background: #1b2638;
+  border-radius: 8px;
+}
+
+.how-file-label {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.how-file-id {
+  margin: 0 0 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.how-file-chip {
+  display: inline-block;
+  margin-left: 130px;
+  padding: 2px 10px;
+  background: #153f5b;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffdeab;
+}
+
+.how-file-place {
+  margin: 6px 0 0;
+  font-size: 16px;
+  color: #94a3b8;
+}
+
+.how-timeline {
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how-stage {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  padding-bottom: 14px;
+}
+
+/* vertical line between the dots */
+.how-stage:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: 0;
+  left: 9px;
+  width: 2px;
+  background: #334155;
+}
+
+.how-stage-dot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.how-stage-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.how-stage-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.how-stage-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.how-stage-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.how-stage-text {
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* Stage colours */
+.how-stage-done .how-stage-dot { background: #10b981; color: #ffffff; }
+.how-stage-done .how-stage-title { color: #ffffff; }
+.how-stage-done .how-stage-label { color: #34d399; }
+.how-stage-done .how-stage-text { color: #94a3b8; }
+
+.how-stage-active .how-stage-dot { background: #fbbf24; color: #1b2638; }
+.how-stage-active .how-stage-title { color: #fbbf24; }
+.how-stage-active .how-stage-label { color: #fbbf24; }
+.how-stage-active .how-stage-text { color: #cbd5e1; }
+
+.how-stage-upcoming .how-stage-dot { background: #334155; color: #94a3b8; }
+.how-stage-upcoming .how-stage-title { color: #94a3b8; }
+.how-stage-upcoming .how-stage-label { color: #64748b; }
+.how-stage-upcoming .how-stage-text { color: #64748b; }
+
+.how-file-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 12px;
+  background: #1b2638;
+  border-radius: 4px;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.how-file-footer svg {
+  color: #fbbf24;
+}
+
+/* =====================================================
+   6. ESSENTIALS
+   ===================================================== */
+.how-ess {
+  padding: 64px 0;
+  background: #f2f4f6;
+}
+
+.how-ess-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.how-ess-card {
+  min-height: 246px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.how-ess-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #eceef0;
+  border-radius: 4px;
+  color: #004262;
+}
+
+.how-ess-title {
+  margin: 20px 0 4px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 26px;
+  color: #191c1e;
+}
+
+.how-ess-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 23px;
+  color: #41474e;
+}
+
+/* =====================================================
+   7. FAQ (native <details> accordion)
+   ===================================================== */
+.how-faq {
+  padding: 64px 0;
+  background: #ffffff;
+}
+
+.how-faq .how-center-head {
+  max-width: 760px;
+}
+
+.how-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 832px;
+  margin: 48px auto 0;
+}
+
+.how-faq-item {
+  background: #f2f4f6;
+  border-radius: 6px;
+}
+
+.how-faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 25px;
+  color: #191c1e;
+  cursor: pointer;
+  list-style: none; /* hide default triangle */
+}
+
+.how-faq-question::-webkit-details-marker {
+  display: none; /* hide default triangle in Safari */
+}
+
+.how-faq-question:hover {
+  color: #004262;
+}
+
+.how-faq-question:focus-visible {
+  outline: 2px solid #215a7d;
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+.how-faq-icon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: #004262;
+  transition: transform 0.2s ease;
+}
+
+.how-faq-item[open] .how-faq-icon {
+  transform: rotate(180deg);
+}
+
+.how-faq-answer {
+  margin: 0;
+  padding: 0 16px 16px;
+  font-size: 15px;
+  line-height: 24px;
+  color: #41474e;
+}
+
+/* =====================================================
+   8. CTA (dark section)
+   ===================================================== */
+.how-cta {
+  padding: 64px 0;
+  background: linear-gradient(135deg, #0b2a3f 0%, #0e2436 55%, #26332f 100%);
+}
+
+.how-cta-grid {
+  display: grid;
+  grid-template-columns: 1fr 462px;
+  gap: 64px;
+  align-items: center;
+}
+
+.how-cta-eyebrow {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #ffba31;
+}
+
+.how-cta-title {
+  max-width: 620px;
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 58px;
+  letter-spacing: -1.4px;
+  color: #ffffff;
+}
+
+.how-cta-text {
+  max-width: 580px;
+  margin: 12px 0 32px;
+  font-size: 18px;
+  line-height: 29px;
+  color: #cbd5e1;
+}
+
+.how-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.how-cta-right {
+  position: relative;
+}
+
+.how-cta-photo {
+  position: relative;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #1b2638;
+}
+
+.how-cta-badge {
+  position: absolute;
+  right: 24px;
+  bottom: -10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px;
+  background: #121c2e;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.how-cta-badge svg {
+  color: #ffba31;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+/* Laptop */
+@media (max-width: 1200px) {
+  .how-container {
+    padding: 0 32px;
+  }
+  .how-req-grid {
+    grid-template-columns: 1fr;
+  }
+  .how-track-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .how-ess-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .how-file-chip {
+    margin-left: 0;
+  }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .how-hero-grid,
+  .how-support-grid,
+  .how-track-grid,
+  .how-cta-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .how-steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .how-cta-title {
+    font-size: 40px;
+    line-height: 46px;
+  }
+  .how-file-chip {
+    margin-left: 0;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .how-container {
+    padding: 0 16px;
+  }
+  .how-hero,
+  .how-steps,
+  .how-req,
+  .how-support,
+  .how-track,
+  .how-ess,
+  .how-faq,
+  .how-cta {
+    padding: 48px 0;
+  }
+  .how-hero-title {
+    font-size: 38px;
+    line-height: 46px;
+    letter-spacing: -1px;
+  }
+  .how-hero-text,
+  .how-cta-text {
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .how-btn {
+    flex: 1 1 100%;
+  }
+  .how-hero-photo,
+  .how-support-photo {
+    height: 300px;
+  }
+  .how-hero-badge,
+  .how-support-badge {
+    left: 12px;
+    right: 12px;
+  }
+  .how-h2,
+  .how-track-title {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -0.5px;
+  }
+  .how-steps-grid,
+  .how-req-cards,
+  .how-support-cards,
+  .how-ess-grid {
+    grid-template-columns: 1fr;
+  }
+  .how-steps-grid {
+    margin-top: 32px;
+  }
+  .how-step {
+    min-height: 0;
+  }
+  .how-track-form {
+    flex-direction: column;
+  }
+  .how-track-btn {
+    justify-content: center;
+  }
+  .how-stage-head {
+    flex-direction: column;
+    gap: 0;
+  }
+  .how-stage-text {
+    font-size: 14px;
+    line-height: 21px;
+  }
+  .how-faq-list {
+    margin-top: 32px;
+  }
+  .how-faq-question {
+    font-size: 15px;
+  }
+  .how-cta-title {
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.8px;
+  }
+}

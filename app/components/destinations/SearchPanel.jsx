@@ -1,20 +1,22 @@
+import { useState } from "react";
 import { RefreshIcon, FilterIcon, SearchIcon } from "../common/Icons";
 import { categoryOptions, passportOptions, regionOptions } from "./data";
 
 export default function SearchPanel({
-  form,
-  setForm,
+  initialFilters,
   applied,
   onApply,
   onClear,
   resultText,
 }) {
-  // ek field badalne ke liye chhota helper
-  const update = (field, value) => setForm({ ...form, [field]: value });
+  const [form, setForm] = useState(initialFilters);
+
+  const update = (field, value) =>
+    setForm((prev) => ({ ...prev, [field]: value }));
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onApply();
+    onApply(form);
   };
 
   return (
@@ -94,7 +96,9 @@ export default function SearchPanel({
             </span>
             <span className="dest-chip dest-chip-blue">
               Category:{" "}
-              {applied.category === "All Visa Types" ? "All Visas" : applied.category}
+              {applied.category === "All Visa Types"
+                ? "All Visas"
+                : applied.category}
             </span>
             <span className="dest-chip dest-chip-grey">
               Passport: {applied.passport}

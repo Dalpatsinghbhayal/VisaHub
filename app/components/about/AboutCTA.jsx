@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowIcon, CheckIcon, HeadsetIcon, LockIcon } from "../common/Icons";
+import { getPrefetchSetting } from "../../lib/routes";
 
 export default function AboutCTA() {
   return (
@@ -29,7 +30,11 @@ export default function AboutCTA() {
               <ArrowIcon className="about-btn-icon" aria-hidden="true" />
             </Link>
 
-            <Link href="/contact" className="about-btn-dark">
+            <Link
+              href="/contact"
+              prefetch={getPrefetchSetting("/contact")}
+              className="about-btn-dark"
+            >
               Speak to a Specialist
             </Link>
           </div>

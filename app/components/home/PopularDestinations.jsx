@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowIcon } from "../common/Icons";
+import { getPrefetchSetting } from "../../lib/routes";
 
 // Featured destination data.
 const featured = {
@@ -152,7 +153,11 @@ export default function PopularDestinations() {
                   ))}
                 </ul>
 
-                <Link href={featured.href} className="pd-featured-link">
+                <Link
+                  href={featured.href}
+                  prefetch={getPrefetchSetting(featured.href)}
+                  className="pd-featured-link"
+                >
                   Explore {featured.country} Visa
                   <ArrowIcon className="pd-arrow" aria-hidden="true" />
                 </Link>
@@ -199,7 +204,11 @@ export default function PopularDestinations() {
                       Category: <strong>{destination.category}</strong>
                     </p>
 
-                    <Link href={destination.href} className="pd-card-link">
+                    <Link
+                      href={destination.href}
+                      prefetch={getPrefetchSetting(destination.href)}
+                      className="pd-card-link"
+                    >
                       Explore Visa
                       <ArrowIcon className="pd-arrow-sm" aria-hidden="true" />
                     </Link>

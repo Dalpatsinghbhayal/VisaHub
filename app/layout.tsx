@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
-import "./styles/components.css";
+import "./styles/layout.css";
 import Navbar from "./components/common/Navbar";
 import Footer from "./components/common/Footer";
+import { SITE_URL } from "./lib/routes";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -16,8 +17,22 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "VisaHub | Visa & Travel Services",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "VisaHub | Visa & Travel Services",
+    template: "%s | VisaHub",
+  },
   description: "Your trusted partner for visa and travel services.",
+  openGraph: {
+    type: "website",
+    siteName: "VisaHub",
+    title: "VisaHub | Visa & Travel Services",
+    description: "Your trusted partner for visa and travel services.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({

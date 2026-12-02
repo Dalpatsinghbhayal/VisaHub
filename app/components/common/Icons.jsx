@@ -490,3 +490,167 @@ export function MountainIcon({ className }) {
     </Svg>
   );
 }
+
+
+
+/* ---------- Visa Services page ---------- */
+export function ArrowDownIcon({ className }) {
+  return (
+    <Svg className={className} strokeWidth={2.5}>
+      <path d="M12 4v16M5 13l7 7 7-7" />
+    </Svg>
+  );
+}
+
+export function PlusIcon({ className }) {
+  return (
+    <Svg className={className} strokeWidth={2.2}>
+      <path d="M12 5v14M5 12h14" />
+    </Svg>
+  );
+}
+
+export function UserCheckIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5M15 10.5l2 2 4-4" />
+    </Svg>
+  );
+}
+
+
+/* ---------- How It Works page ---------- */
+export function NetworkIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="14" width="7" height="7" rx="1" />
+      <path d="M6.5 10v4a2 2 0 0 0 2 2H14M17.5 14v-4a2 2 0 0 0-2-2H10" />
+    </Svg>
+  );
+}
+
+export function FolderCogIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M21 11V8a2 2 0 0 0-2-2h-7L10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6" />
+      <circle cx="17" cy="17" r="2.5" />
+      <path d="M17 13v1.5M17 19.5V21M13 17h1.5M19.5 17H21" />
+    </Svg>
+  );
+}
+
+export function SendIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M5 4.5 20 12 5 19.5 7.5 12Z" />
+      <path d="M7.5 12H13" />
+    </Svg>
+  );
+}
+
+export function TrendIcon({ className }) {
+  return (
+    <Svg className={className} strokeWidth={2.4}>
+      <path d="m3 16 6-6 4 4 8-8M15 6h6v6" />
+    </Svg>
+  );
+}
+
+export function DoubleCheckIcon({ className }) {
+  return (
+    <Svg className={className} strokeWidth={2.2}>
+      <path d="m2 12.5 4 4L13 9M10 15.5l1 1L18 9" />
+    </Svg>
+  );
+}
+
+export function CardIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M3 10h18" />
+    </Svg>
+  );
+}
+
+export function FaceIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9 10h.01M15 10h.01M9 15c1.7 1.3 4.3 1.3 6 0" />
+    </Svg>
+  );
+}
+
+export function BankIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18" />
+    </Svg>
+  );
+}
+
+export function ShieldPlusIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M12 2.5 4 5.5v6c0 5 3.4 8.9 8 10 4.6-1.1 8-5 8-10v-6l-8-3Z" />
+      <path d="M12 9v6M9 12h6" />
+    </Svg>
+  );
+}
+
+export function EditFileIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M13 3H6.5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2H12" />
+      <path d="M13 3v5h5.5V11" />
+      <path d="m15 20 1-3.5 4.5-4.5 2.5 2.5-4.5 4.5Z" />
+    </Svg>
+  );
+}
+
+export function HandshakeIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="m11 17 2 2 6-6-4-4-3 1-2-2-6 6 3 3" />
+      <path d="m9 11 3 3" />
+    </Svg>
+  );
+}
+
+export function SlidersIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+      <circle cx="16" cy="7" r="2" />
+      <circle cx="10" cy="17" r="2" />
+    </Svg>
+  );
+}
+
+export function HourglassIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M6.5 3h11M6.5 21h11M7.5 3c0 5 9 5 9 9s-9 4-9 9M16.5 3c0 5-9 5-9 9s9 4 9 9" />
+    </Svg>
+  );
+}
+
+export function GavelIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="m13 4 7 7M10.5 6.5l7 7M12 5l-4.5 4.5 7 7L19 12" />
+      <path d="M9.5 14.5 3 21M4 21h9" />
+    </Svg>
+  );
+}
+
+export function PlaneIcon({ className }) {
+  return (
+    <Svg className={className} fill="currentColor">
+      <path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5Z" />
+    </Svg>
+  );
+}

@@ -61,6 +61,13 @@ export default function TrackApplication() {
       return;
     }
 
+    if (!/^[A-Za-z0-9-]+$/.test(value)) {
+      setError(
+        "Reference number may only contain letters, numbers, and hyphens."
+      );
+      return;
+    }
+
     setError("");
 
     router.push(`/track?ref=${encodeURIComponent(value)}`);

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getPrefetchSetting } from "../../lib/routes";
 import {
   ArrowIcon,
   CastleIcon,
@@ -65,6 +66,9 @@ export default function DestRegions() {
 
                 <Link
                   href={`/destinations/region/${toSlug(region.name)}`}
+                  prefetch={getPrefetchSetting(
+                    `/destinations/region/${toSlug(region.name)}`
+                  )}
                   className="dest-reg-link"
                 >
                   Explore Region

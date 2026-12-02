@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowIcon, HeadsetIcon } from "../common/Icons";
+import { getPrefetchSetting } from "../../lib/routes";
 
 export default function FinalCTA() {
   return (
@@ -27,7 +28,11 @@ export default function FinalCTA() {
             <ArrowIcon className="cta-btn-icon" aria-hidden="true" />
           </Link>
 
-          <Link href="/contact" className="cta-btn-secondary">
+          <Link
+            href="/contact"
+            prefetch={getPrefetchSetting("/contact")}
+            className="cta-btn-secondary"
+          >
             <HeadsetIcon
               className="cta-btn-secondary-icon"
               aria-hidden="true"

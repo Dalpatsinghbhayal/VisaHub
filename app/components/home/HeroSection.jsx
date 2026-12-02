@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { getPrefetchSetting } from "../../lib/routes";
 import {
   ArrowIcon,
   BoltIcon,
@@ -100,7 +101,11 @@ export default function HeroSection() {
                 <ArrowIcon className="hero-btn-icon" aria-hidden="true" />
               </Link>
 
-              <Link href="/how-it-works" className="hero-btn-secondary">
+              <Link
+                href="/how-it-works"
+                prefetch={getPrefetchSetting("/how-it-works")}
+                className="hero-btn-secondary"
+              >
                 How It Works
               </Link>
             </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { BadgeCheckIcon, ClockIcon, MailIcon, PhoneIcon } from "./Icons";
+import { getPrefetchSetting } from "../../lib/routes";
 
 // Footer navigation links
 const columns = [
@@ -70,7 +71,11 @@ export default function Footer() {
               <ul className="ft-links">
                 {col.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="ft-link">
+                    <Link
+                      href={link.href}
+                      prefetch={getPrefetchSetting(link.href)}
+                      className="ft-link"
+                    >
                       {link.label}
                     </Link>
                   </li>
@@ -119,7 +124,11 @@ export default function Footer() {
             <ul className="ft-legal">
               {legalLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="ft-legal-link">
+                  <Link
+                    href={link.href}
+                    prefetch={getPrefetchSetting(link.href)}
+                    className="ft-legal-link"
+                  >
                     {link.label}
                   </Link>
                 </li>

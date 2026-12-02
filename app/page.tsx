@@ -1,5 +1,5 @@
+import "./styles/home.css";
 import HeroSection from "./components/home/HeroSection";
-
 import PopularDestinations from "./components/home/PopularDestinations";
 import HowItWorks from "./components/home/HowItWorks";
 import VisaServices from "./components/home/VisaServices";
@@ -10,18 +10,15 @@ import FinalCTA from "./components/home/FinalCTA";
 
 export default function Home() {
   return (
-    <>
-      <main>
-        <HeroSection />
-        <PopularDestinations />
-        <HowItWorks />
-        <VisaServices />
-        <WhyChooseUs />
-        <TrackApplication/>
-        <FAQ/>
-        <FinalCTA/>
-      </main>
-      
-    </> 
+    <main>
+      <HeroSection />
+      <PopularDestinations />
+      <HowItWorks />
+      <VisaServices />
+      <WhyChooseUs />
+      <TrackApplication />
+      <FAQ />
+      <FinalCTA />
+    </main>
   );
 }

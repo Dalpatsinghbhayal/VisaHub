@@ -7,7 +7,7 @@ import DestPreview from "../components/destinations/DestPreview";
 import DestHelp from "../components/destinations/DestHelp";
 
 export const metadata = {
-  title: "Explore Destinations | VisaHub",
+  title: "Explore Destinations",
   description:
     "Discover destinations worldwide, explore available visa options and get guidance for your next international journey.",
 };

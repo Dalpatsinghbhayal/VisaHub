@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import SearchPanel from "./SearchPanel";
 import DestDirectory from "./DestDirectory";
 import { countries } from "./data";
@@ -13,48 +13,51 @@ const emptyFilters = {
 };
 
 export default function DestinationExplorer({ children }) {
-  const [form, setForm] = useState(emptyFilters);
   const [applied, setApplied] = useState(emptyFilters);
   const [quickSearch, setQuickSearch] = useState("");
+  const [resetCount, setResetCount] = useState(0);
 
-  const applyFilters = () => {
-    setApplied({ ...form });
+  const deferredQuickSearch = useDeferredValue(quickSearch);
+
+  const applyFilters = (nextForm) => {
+    setApplied({ ...nextForm });
     document.getElementById("directory")?.scrollIntoView({
       behavior: "smooth",
     });
   };
 
   const clearFilters = () => {
-    setForm({ ...emptyFilters });
     setApplied({ ...emptyFilters });
     setQuickSearch("");
+    setResetCount((c) => c + 1);
   };
 
-  const searchText = (quickSearch || applied.search).trim().toLowerCase();
+  const searchText = (deferredQuickSearch || applied.search)
+    .trim()
+    .toLowerCase();
 
-  const filteredCountries = countries.filter((country) => {
-    const matchSearch = country.name.toLowerCase().includes(searchText);
+  const filteredCountries = useMemo(
+    () =>
+      countries.filter((country) => {
+        const matchSearch = country.name.toLowerCase().includes(searchText);
 
-    const matchRegion =
-      applied.region === "All Regions" || country.region === applied.region;
+        const matchRegion =
+          applied.region === "All Regions" || country.region === applied.region;
 
-    const matchCategory =
-      applied.category === "All Visa Types" ||
-      country.categories?.includes(applied.category);
+        const matchCategory =
+          applied.category === "All Visa Types" ||
+          country.categories?.includes(applied.category);
 
-    return matchSearch && matchRegion && matchCategory;
-  });
-
-  const isFiltered =
-    searchText !== "" ||
-    applied.region !== "All Regions" ||
-    applied.category !== "All Visa Types";
+        return matchSearch && matchRegion && matchCategory;
+      }),
+    [searchText, applied.region, applied.category]
+  );
 
   return (
     <>
       <SearchPanel
-        form={form}
-        setForm={setForm}
+        key={resetCount}
+        initialFilters={emptyFilters}
         applied={applied}
         onApply={applyFilters}
         onClear={clearFilters}

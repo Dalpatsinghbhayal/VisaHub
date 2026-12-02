@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowIcon } from "../common/Icons";
 import { popular } from "./data";
+import { getPrefetchSetting } from "../../lib/routes";
 
 export default function DestPopular() {
   return (
@@ -56,7 +57,11 @@ export default function DestPopular() {
                     ))}
                   </ul>
 
-                  <Link href={item.href} className="dest-pop-link">
+                  <Link
+                    href={item.href}
+                    prefetch={getPrefetchSetting(item.href)}
+                    className="dest-pop-link"
+                  >
                     {item.big ? "Explore Visa" : "Explore"}
 
                     <ArrowIcon className="dest-icon-12" aria-hidden="true" />

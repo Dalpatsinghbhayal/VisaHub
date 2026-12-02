@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getPrefetchSetting } from "../../lib/routes";
 import {
   ArrowIcon,
   BadgeIdIcon,
@@ -151,13 +152,18 @@ export default function VisaServices() {
                   {service.featured ? (
                     <Link
                       href={service.href}
+                      prefetch={getPrefetchSetting(service.href)}
                       className="vs-round-btn"
                       aria-label={`Explore ${service.title}`}
                     >
                       <ArrowIcon className="vs-round-icon" aria-hidden="true" />
                     </Link>
                   ) : (
-                    <Link href={service.href} className="vs-link">
+                    <Link
+                      href={service.href}
+                      prefetch={getPrefetchSetting(service.href)}
+                      className="vs-link"
+                    >
                       {service.linkText}
                       <ArrowIcon className="vs-link-icon" aria-hidden="true" />
                     </Link>
