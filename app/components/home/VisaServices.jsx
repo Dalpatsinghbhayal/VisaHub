@@ -73,7 +73,7 @@ const services = [
     Icon: QuestionBubbleIcon,
     footerLabel: "Confidential 1-on-1",
     linkText: "Book Session",
-    href: "/visa-services/consultation",
+    href: "/book-consultation",
   },
 ];
 

@@ -1,0 +1,1232 @@
+/* =====================================================
+   DESTINATION DETAIL PAGE — styles for /destinations/[slug]
+   Imported once in app/destinations/[slug]/page.jsx.
+   Every class starts with "dd-" so nothing clashes.
+
+   Sections (top to bottom):
+   1. Breadcrumb + Hero      7. Essentials
+   2. Overview               8. Partner
+   3. Visa categories        9. FAQ
+   4. Eligibility checker   10. Related destinations
+   5. Documents             11. CTA (dark)
+   6. Steps
+   ===================================================== */
+
+/* =====================================================
+   SHARED
+   ===================================================== */
+.dd-page {
+  background: #f8f9fb;
+}
+
+.dd-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+
+.dd-cover {
+  object-fit: cover;
+}
+
+.dd-gold { color: #f5b230; }
+.dd-navy { color: #004262; }
+
+.dd-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Icon sizes */
+.dd-icon-12 { width: 12px; height: 12px; flex-shrink: 0; }
+.dd-icon-14 { width: 14px; height: 14px; flex-shrink: 0; }
+.dd-icon-16 { width: 16px; height: 16px; flex-shrink: 0; }
+.dd-icon-18 { width: 18px; height: 18px; flex-shrink: 0; }
+.dd-icon-20 { width: 20px; height: 20px; flex-shrink: 0; }
+.dd-icon-22 { width: 22px; height: 22px; flex-shrink: 0; color: #004262; }
+
+.dd-eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #2a6a88;
+}
+
+.dd-h2 {
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 44px;
+  letter-spacing: -0.9px;
+  color: #004262;
+}
+
+.dd-intro {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: #41474e;
+}
+
+.dd-left { text-align: left; }
+
+.dd-center-head {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* White card used by many sections */
+.dd-card {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 44, 63, 0.06);
+}
+
+.dd-card-title {
+  margin: 12px 0 6px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+  color: #004262;
+}
+
+.dd-card-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: #41474e;
+}
+
+.dd-link {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #004262;
+  text-decoration: none;
+}
+
+.dd-link:hover {
+  text-decoration: underline;
+}
+
+/* Small coloured labels */
+.dd-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: 0.3px;
+}
+
+.dd-badge-blue { background: #cfe5fa; color: #004262; }
+.dd-badge-navy { background: #004262; color: #ffffff; }
+.dd-badge-grey { background: #e6e8ea; color: #41474e; }
+.dd-badge-gold { background: #ffdeab; color: #5c4300; }
+
+/* Buttons */
+.dd-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.dd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.dd-btn-yellow { background: #ffba31; color: #271900; }
+.dd-btn-yellow:hover { background: #f6ab14; }
+
+.dd-btn-grey { background: #e6e8ea; color: #004262; }
+.dd-btn-grey:hover { background: #dadcde; }
+
+.dd-btn-ghost { padding: 0 16px; color: #ffffff; }
+.dd-btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+
+.dd-btn-wide { height: 46px; padding: 0 40px; }
+
+/* Keyboard focus ring */
+.dd-page a:focus-visible,
+.dd-page button:focus-visible,
+.dd-page select:focus-visible,
+.dd-faq-question:focus-visible {
+  outline: 2px solid #215a7d;
+  outline-offset: 2px;
+}
+
+/* Photo box (grey shows until the image loads) */
+.dd-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #e2e8f0;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* Two columns: photo + content */
+.dd-split {
+  display: grid;
+  grid-template-columns: 461px 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+/* =====================================================
+   1. BREADCRUMB + HERO
+   ===================================================== */
+.dd-breadcrumb {
+  background: #f2f4f6;
+}
+
+.dd-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 30px;
+  margin: 0 auto;
+  list-style: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: #004262;
+}
+
+.dd-breadcrumb li {
+  display: flex;
+  align-items: center;
+}
+
+.dd-breadcrumb li + li::before {
+  content: "/";
+  margin: 0 6px;
+  color: #b0b6bc;
+}
+
+.dd-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #41474e;
+  text-decoration: none;
+}
+
+.dd-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.dd-hero {
+  padding: 40px 0;
+  background: #f8f9fb;
+}
+
+.dd-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 462px;
+  gap: 32px;
+  align-items: center;
+}
+
+.dd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 3px 12px;
+  background: #e6e8ea;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #004262;
+}
+
+.dd-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #004262;
+}
+
+.dd-hero-title {
+  max-width: 560px;
+  margin: 0 0 22px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 62px;
+  letter-spacing: -1.6px;
+  color: #004262;
+}
+
+.dd-accent {
+  color: #fbb534;
+}
+
+.dd-hero-text {
+  max-width: 560px;
+  margin: 0 0 40px;
+  font-size: 18px;
+  line-height: 29.5px;
+  color: #41474e;
+}
+
+.dd-chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-width: 660px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dd-chips li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 8px;
+  background: #eceef0;
+  border-radius: 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #191c1e;
+}
+
+.dd-chips svg {
+  color: #004262;
+}
+
+.dd-hero-photo {
+  position: relative;
+  height: 460px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e2e8f0;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.dd-hero-card {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 4px;
+  backdrop-filter: blur(6px);
+}
+
+/* CSS flag: 3 vertical stripes */
+.dd-flag {
+  display: flex;
+  width: 40px;
+  height: 26px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.dd-flag span {
+  flex: 1;
+}
+
+.dd-flag-emoji {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.dd-hero-card-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #41474e;
+}
+
+.dd-hero-card-text > span {
+  display: block;
+}
+
+.dd-hero-card-title {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  color: #004262;
+}
+
+.dd-hero-card-icon {
+  color: #004262;
+}
+
+/* =====================================================
+   2. OVERVIEW
+   ===================================================== */
+.dd-overview {
+  padding: 40px 0;
+  background: #f2f4f6;
+}
+
+.dd-overview-text {
+  max-width: 770px;
+  margin: 12px 0 24px;
+  font-size: 16px;
+  line-height: 26px;
+  color: #41474e;
+}
+
+.dd-facts {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 20px 24px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 44, 63, 0.06);
+}
+
+.dd-facts dt {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #41474e;
+}
+
+.dd-facts dd {
+  margin: 4px 0 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+  color: #004262;
+}
+
+/* =====================================================
+   3. VISA CATEGORIES
+   ===================================================== */
+.dd-categories {
+  padding: 72px 0 68px;
+  background: #f8f9fb;
+  scroll-margin-top: 72px; /* stop below the navbar for #visa-categories */
+}
+
+.dd-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 37px 32px;
+  margin-top: 64px;
+}
+
+.dd-cat {
+  display: flex;
+  flex-direction: column;
+  min-height: 368px;
+  padding: 24px;
+}
+
+.dd-cat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dd-cat-title {
+  margin: 20px 0 8px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 31px;
+  letter-spacing: -0.3px;
+  color: #004262;
+}
+
+.dd-prereq {
+  margin: 16px 0 24px;
+  padding: 8px;
+  background: #f2f4f6;
+  border-radius: 2px;
+  font-size: 14px;
+  line-height: 23px;
+  color: #004262;
+}
+
+.dd-prereq-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  color: #41474e;
+}
+
+.dd-cat .dd-link {
+  margin-top: auto;
+}
+
+/* =====================================================
+   4. ELIGIBILITY CHECKER
+   ===================================================== */
+.dd-eligibility {
+  padding: 64px 0;
+  background: #f2f4f6;
+}
+
+.dd-elig-card {
+  padding: 40px;
+  border-radius: 16px;
+}
+
+.dd-elig-title {
+  max-width: 600px;
+}
+
+.dd-elig-text {
+  max-width: 620px;
+  margin: 8px 0 24px;
+  font-size: 16px;
+  line-height: 24px;
+  color: #41474e;
+}
+
+.dd-elig-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 166px 165px;
+  gap: 16px;
+  align-items: end;
+}
+
+.dd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dd-field label {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: #004262;
+}
+
+.dd-field select,
+.dd-field input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  background: #f2f4f6;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 16px;
+  color: #191c1e;
+}
+
+.dd-field input[readonly] {
+  background: #e6e8ea;
+  color: #41474e;
+}
+
+.dd-field select:focus {
+  border-color: #215a7d;
+  outline: none;
+}
+
+.dd-check-btn {
+  height: 44px;
+}
+
+.dd-result {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 16px;
+  background: #f2f4f6;
+  border-radius: 8px;
+}
+
+.dd-result-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #215a7d;
+  color: #ffffff;
+}
+
+.dd-result-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dd-result-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #2a6a88;
+}
+
+.dd-result-title {
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+  color: #004262;
+}
+
+.dd-result-text {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #41474e;
+}
+
+.dd-result-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dd-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: #41474e;
+}
+
+.dd-notice svg {
+  margin-top: 3px;
+  color: #004262;
+}
+
+/* =====================================================
+   5. DOCUMENTS
+   ===================================================== */
+.dd-documents {
+  padding: 64px 0;
+  background: #f8f9fb;
+}
+
+.dd-docs-photo {
+  height: 540px;
+}
+
+.dd-photo-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #004262;
+}
+
+.dd-green-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.dd-doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dd-doc-list li {
+  display: flex;
+  gap: 12px;
+  padding: 10px 16px 10px 8px;
+  background: #f2f4f6;
+  border-radius: 4px;
+}
+
+.dd-doc-list svg {
+  margin-top: 2px;
+  color: #004262;
+}
+
+.dd-doc-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #004262;
+}
+
+.dd-doc-text {
+  display: block;
+  font-size: 14px;
+  line-height: 21px;
+  color: #41474e;
+}
+
+.dd-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #004262;
+  text-decoration: none;
+}
+
+.dd-download:hover {
+  text-decoration: underline;
+}
+
+/* =====================================================
+   6. STEPS
+   ===================================================== */
+.dd-steps {
+  padding: 72px 0 64px;
+  background: #f2f4f6;
+}
+
+.dd-step-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dd-step {
+  display: flex;
+  flex-direction: column;
+  min-height: 264px;
+  padding: 16px;
+}
+
+.dd-step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #004262;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.dd-step-num-gold {
+  background: #fbb534;
+  color: #271900;
+}
+
+.dd-step-foot {
+  margin: auto 0 0;
+  padding-top: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2a6a88;
+}
+
+.dd-step-foot-gold {
+  color: #5c4300;
+}
+
+/* =====================================================
+   7. ESSENTIALS
+   ===================================================== */
+.dd-essentials {
+  padding: 72px 0 64px;
+  background: #f8f9fb;
+}
+
+.dd-ess-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.dd-ess {
+  padding: 16px;
+  background: #f2f4f6;
+  border-radius: 4px;
+}
+
+.dd-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 2px;
+  background: #e2e4e6;
+  color: #004262;
+}
+
+/* =====================================================
+   8. PARTNER
+   ===================================================== */
+.dd-partner {
+  padding: 64px 0;
+  background: #f2f4f6;
+}
+
+.dd-partner-photo {
+  height: 480px;
+}
+
+.dd-photo-caption {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  margin: 0;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 18px;
+  color: #41474e;
+}
+
+.dd-photo-caption-title {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #004262;
+}
+
+.dd-partner-text {
+  margin: 12px 0 24px;
+  font-size: 16px;
+  line-height: 26px;
+  color: #41474e;
+}
+
+.dd-partner-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.dd-partner-card {
+  min-height: 151px;
+  padding: 16px;
+}
+
+.dd-partner-card .dd-card-title {
+  margin-top: 6px;
+}
+
+/* =====================================================
+   9. FAQ (native <details>)
+   ===================================================== */
+.dd-faq {
+  padding: 72px 0 64px;
+  background: #f8f9fb;
+}
+
+.dd-faq-head {
+  max-width: 600px;
+}
+
+.dd-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-width: 768px;
+  margin: 64px auto 0;
+}
+
+.dd-faq-item {
+  background: #f2f4f6;
+  border-radius: 4px;
+}
+
+.dd-faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 12px 16px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #004262;
+  cursor: pointer;
+  list-style: none;
+}
+
+.dd-faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.dd-faq-icon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: #004262;
+  transition: transform 0.2s ease;
+}
+
+.dd-faq-item[open] .dd-faq-icon {
+  transform: rotate(180deg);
+}
+
+.dd-faq-answer {
+  margin: 0;
+  padding: 0 16px 16px;
+  font-size: 15px;
+  line-height: 24px;
+  color: #41474e;
+}
+
+/* =====================================================
+   10. RELATED DESTINATIONS
+   ===================================================== */
+.dd-related {
+  padding: 72px 0 64px;
+  background: #f2f4f6;
+}
+
+.dd-related-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dd-view-all {
+  margin-bottom: 4px;
+}
+
+.dd-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.dd-rel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dd-rel-photo {
+  position: relative;
+  height: 192px;
+  background: #e6e8ea;
+}
+
+.dd-rel-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 2px 10px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #004262;
+}
+
+.dd-rel-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px 16px;
+}
+
+.dd-rel-meta {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #41474e;
+}
+
+.dd-rel .dd-cat-title {
+  margin: 8px 0 8px;
+}
+
+.dd-rel .dd-link {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+/* =====================================================
+   11. CTA (dark)
+   ===================================================== */
+.dd-cta {
+  padding: 64px 0;
+  background: #173e5b;
+}
+
+.dd-cta-grid {
+  display: grid;
+  grid-template-columns: 1fr 363px;
+  gap: 64px;
+  align-items: center;
+}
+
+.dd-cta-eyebrow {
+  margin: 0 0 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #fcd58a;
+}
+
+.dd-cta-title {
+  max-width: 700px;
+  margin: 0 0 22px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 62px;
+  letter-spacing: -1.6px;
+  color: #ffffff;
+}
+
+.dd-cta-text {
+  max-width: 690px;
+  margin: 0 0 40px;
+  font-size: 18px;
+  line-height: 29px;
+  color: #dbe7ef;
+}
+
+.dd-cta-card {
+  padding: 24px;
+  background: #2d4f69;
+  border-radius: 8px;
+}
+
+.dd-cta-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.dd-cta-card-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #fcd58a;
+}
+
+.dd-cta-card-title {
+  display: block;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.dd-cta-stats {
+  margin: 0;
+}
+
+.dd-cta-stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  font-size: 14px;
+}
+
+.dd-cta-stats dt {
+  color: #dbe7ef;
+}
+
+.dd-cta-stats dd {
+  margin: 0;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+/* Laptop */
+@media (max-width: 1200px) {
+  .dd-container {
+    padding: 0 32px;
+  }
+  .dd-facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .dd-elig-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dd-step-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .dd-ess-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .dd-hero-grid,
+  .dd-split,
+  .dd-cta-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .dd-cat-grid,
+  .dd-related-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .dd-hero-title,
+  .dd-cta-title {
+    font-size: 44px;
+    line-height: 50px;
+  }
+  .dd-chips {
+    margin-top: 32px;
+  }
+  .dd-result {
+    flex-wrap: wrap;
+  }
+  .dd-related-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .dd-container {
+    padding: 0 16px;
+  }
+  .dd-hero,
+  .dd-overview,
+  .dd-categories,
+  .dd-eligibility,
+  .dd-documents,
+  .dd-steps,
+  .dd-essentials,
+  .dd-partner,
+  .dd-faq,
+  .dd-related,
+  .dd-cta {
+    padding: 48px 0;
+  }
+  .dd-hero-title,
+  .dd-cta-title {
+    font-size: 36px;
+    line-height: 42px;
+    letter-spacing: -0.8px;
+  }
+  .dd-hero-text,
+  .dd-cta-text {
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .dd-h2 {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -0.5px;
+  }
+  .dd-btn {
+    width: 100%;
+  }
+  .dd-chips,
+  .dd-facts,
+  .dd-cat-grid,
+  .dd-elig-form,
+  .dd-step-grid,
+  .dd-ess-grid,
+  .dd-partner-grid,
+  .dd-related-grid {
+    grid-template-columns: 1fr;
+  }
+  .dd-hero-photo,
+  .dd-docs-photo,
+  .dd-partner-photo {
+    height: 280px;
+  }
+  .dd-cat-grid {
+    margin-top: 32px;
+  }
+  .dd-cat {
+    min-height: 0;
+  }
+  .dd-elig-card {
+    padding: 24px 20px;
+  }
+  .dd-faq-list {
+    margin-top: 32px;
+  }
+  .dd-faq-question {
+    font-size: 15px;
+    line-height: 22px;
+  }
+}

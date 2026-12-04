@@ -12,7 +12,7 @@ const columns = [
       { label: "Business Visas", href: "/visa-services/business" },
       { label: "Student Visas", href: "/visa-services/student" },
       { label: "Work Visas", href: "/visa-services/work" },
-      { label: "Visa Consultation", href: "/visa-services/consultation" },
+      { label: "Visa Consultation", href: "/book-consultation" },
     ],
   },
   {

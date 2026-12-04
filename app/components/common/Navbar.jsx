@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { NAV_LINKS, getPrefetchSetting } from "../../lib/routes";
+import { logout } from "../../login/actions";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -58,7 +59,7 @@ export default function Navbar() {
           <span />
         </button>
 
-        {/* Navigation Links and Apply Button */}
+        {/* Navigation Links and Buttons */}
         <div className={`nav-menu ${menuOpen ? "nav-menu-open" : ""}`}>
           <nav id="main-navigation" aria-label="Main navigation">
             <ul className="nav-links">
@@ -82,15 +83,26 @@ export default function Navbar() {
             </ul>
           </nav>
 
-          {/* Apply for Visa Button */}
-          <Link
-            href="/apply"
-            prefetch={getPrefetchSetting("/apply")}
-            className="nav-apply-btn"
-            onClick={closeMenu}
-          >
-            Apply for Visa
-          </Link>
+          {/* Logout + Apply button grouped together */}
+          <div className="nav-actions">
+            {/* Logout is a form (POST), not a link — safer than a GET logout URL.
+                The server action deletes the session cookie and goes to /login. */}
+            <form action={logout}>
+              <button type="submit" className="nav-login">
+                Logout
+              </button>
+            </form>
+
+            {/* Apply for Visa Button */}
+            <Link
+              href="/apply"
+              prefetch={getPrefetchSetting("/apply")}
+              className="nav-apply-btn"
+              onClick={closeMenu}
+            >
+              Apply for Visa
+            </Link>
+          </div>
         </div>
       </div>
     </header>

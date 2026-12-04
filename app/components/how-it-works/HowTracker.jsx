@@ -4,7 +4,7 @@ import { trackerStages } from "./data";
 const stageIcons = { done: CheckIcon, active: HourglassIcon, upcoming: ClockIcon };
 
 /* The tracker form is a plain HTML GET form:
-   submitting it opens /track?ref=TVH-XXXX-XXXX.
+   submitting it opens /track?ref=THV-XXXX-XXXX.
    - No JavaScript is needed, so this stays a Server Component.
    - "pattern" + "maxLength" make the browser reject bad input
      before it is sent. The /track page must still validate the
@@ -37,11 +37,11 @@ export default function HowTracker() {
               name="ref"
               type="text"
               className="how-track-input"
-              placeholder="TVH-8820-8192"
+              placeholder="THV-2026-8492"
               required
-              maxLength={32}
-              pattern="[A-Za-z0-9-]{4,32}"
-              title="Use letters, numbers, and hyphens (e.g. TVH-8820-8192)"
+              maxLength={13}
+              pattern="(THV|TVH|thv|tvh)-[0-9]{4}-[0-9]{4}"
+              title="Use the format THV-YYYY-XXXX"
               autoComplete="off"
               spellCheck={false}
             />

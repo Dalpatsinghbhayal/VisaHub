@@ -1,0 +1,1172 @@
+/* =====================================================
+   VISA CATEGORY DETAIL — styles for /visa-services/[slug]
+   Imported once in app/visa-services/[slug]/page.jsx.
+   Every class starts with "vc-" so nothing clashes.
+
+   Sections (top to bottom):
+   1. Hero               7. Steps
+   2. What is it         8. Guidance
+   3. Travel purposes    9. Legal notice
+   4. Destinations      10. FAQ
+   5. Requirements      11. Other services
+   6. Documents         12. CTA (dark)
+   ===================================================== */
+
+/* =====================================================
+   SHARED
+   ===================================================== */
+.vc-page {
+  background: #ffffff;
+}
+
+.vc-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+
+.vc-cover { object-fit: cover; }
+.vc-gold { color: #f5b230; }
+.vc-center { text-align: center; }
+
+.vc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Icon sizes */
+.vc-icon-10 { width: 10px; height: 10px; flex-shrink: 0; }
+.vc-icon-12 { width: 12px; height: 12px; flex-shrink: 0; }
+.vc-icon-14 { width: 14px; height: 14px; flex-shrink: 0; }
+.vc-icon-16 { width: 16px; height: 16px; flex-shrink: 0; }
+.vc-icon-18 { width: 18px; height: 18px; flex-shrink: 0; }
+
+.vc-eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #41474e;
+}
+
+.vc-h2 {
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 44px;
+  letter-spacing: -0.9px;
+  color: #004262;
+}
+
+.vc-intro {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: #41474e;
+}
+
+.vc-intro-left {
+  max-width: 640px;
+}
+
+.vc-center-head {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Title row with a link on the right */
+.vc-row-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.vc-card {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 44, 63, 0.07);
+}
+
+.vc-card-title {
+  margin: 12px 0 6px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+  color: #004262;
+}
+
+.vc-card-text {
+  display: block;
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: #41474e;
+}
+
+.vc-link {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #004262;
+  text-decoration: none;
+}
+
+.vc-small-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: #004262;
+  text-decoration: none;
+}
+
+.vc-link:hover,
+.vc-small-link:hover {
+  text-decoration: underline;
+}
+
+/* Square icon boxes + colour tones */
+.vc-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+.vc-icon-box-lg {
+  width: 48px;
+  height: 48px;
+}
+
+.vc-tone-blue { background: #cfe5fa; color: #004262; }
+.vc-tone-gold { background: #ffdeab; color: #5c4300; }
+.vc-tone-navy { background: #215a7d; color: #ffffff; }
+.vc-tone-grey { background: #e6e8ea; color: #004262; }
+
+/* Buttons */
+.vc-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.vc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 24px;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.vc-btn-yellow { background: #ffba31; color: #271900; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+.vc-btn-yellow:hover { background: #f6ab14; }
+
+.vc-btn-white { background: #ffffff; color: #004262; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
+.vc-btn-white:hover { background: #f2f4f6; }
+
+.vc-btn-navy { padding: 0 40px; background: #004262; color: #ffffff; }
+.vc-btn-navy:hover { background: #0b5479; }
+
+.vc-btn-outline { border: 1px solid rgba(255, 255, 255, 0.3); color: #ffffff; }
+.vc-btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
+
+.vc-btn-tall { height: 46px; padding: 0 40px; }
+
+/* Keyboard focus ring */
+.vc-page a:focus-visible,
+.vc-faq-question:focus-visible {
+  outline: 2px solid #215a7d;
+  outline-offset: 2px;
+}
+
+/* Photo boxes (light grey shows until the image loads) */
+.vc-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #eceef0 0%, #eceef0 50%, #2f5d7a 100%);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.vc-split {
+  display: grid;
+  grid-template-columns: 461px 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+/* =====================================================
+   1. HERO
+   ===================================================== */
+.vc-hero {
+  padding: 62px 0 64px;
+  background: #f7f8fa;
+}
+
+.vc-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 30px;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: #004262;
+}
+
+.vc-breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vc-breadcrumb [aria-current="page"] {
+  font-weight: 700;
+}
+
+.vc-breadcrumb a {
+  color: #41474e;
+  text-decoration: none;
+}
+
+.vc-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.vc-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 461px;
+  gap: 32px;
+  align-items: start;
+}
+
+.vc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 26px;
+  padding: 3px 12px;
+  background: #e2ecf8;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #004262;
+}
+
+.vc-pill-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f5b230;
+}
+
+.vc-hero-title {
+  max-width: 620px;
+  margin: 0 0 22px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 70px;
+  letter-spacing: -1.6px;
+  color: #004262;
+}
+
+.vc-accent {
+  color: #7a5200;
+}
+
+.vc-hero-text {
+  max-width: 660px;
+  margin: 0 0 28px;
+  font-size: 18px;
+  line-height: 29px;
+  letter-spacing: -0.2px;
+  color: #41474e;
+}
+
+.vc-hero-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 600px;
+  margin: 36px 0 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: #41474e;
+}
+
+.vc-hero-note strong {
+  color: #191c1e;
+}
+
+.vc-note-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #cfe5fa;
+  color: #004262;
+}
+
+.vc-hero-photo {
+  height: 520px;
+  margin-top: 0;
+}
+
+.vc-hero-card {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 4px;
+}
+
+.vc-hero-card-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #7a5200;
+}
+
+.vc-hero-card-title {
+  margin: 2px 0 4px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #004262;
+}
+
+.vc-hero-card-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: #41474e;
+}
+
+/* =====================================================
+   2. WHAT IS IT
+   ===================================================== */
+.vc-about {
+  padding: 78px 0 64px;
+  background: #ffffff;
+}
+
+.vc-about-grid {
+  display: grid;
+  grid-template-columns: 1fr 461px;
+  gap: 32px;
+  align-items: start;
+}
+
+.vc-about-text {
+  margin: 20px 0 32px;
+  font-size: 18px;
+  line-height: 29px;
+  color: #41474e;
+}
+
+.vc-about-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.vc-about-card {
+  padding: 16px;
+  background: #f2f4f6;
+  border-radius: 4px;
+}
+
+.vc-about-card .vc-card-title {
+  margin-top: 8px;
+}
+
+.vc-about-photo {
+  height: 440px;
+  margin-top: 24px;
+}
+
+/* caption over a dark photo bottom */
+.vc-dark-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  padding: 16px;
+  background: linear-gradient(180deg, rgba(31, 82, 112, 0) 0%, rgba(31, 82, 112, 0.85) 60%);
+  font-size: 14px;
+  line-height: 21px;
+  color: #dbe7ef;
+}
+
+.vc-dark-caption-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.vc-dark-caption-title svg {
+  color: #f5b230;
+}
+
+/* short pages: simple point list */
+.vc-points {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 32px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vc-points li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #f2f4f6;
+  border-radius: 4px;
+  font-size: 15px;
+  color: #191c1e;
+}
+
+.vc-points svg {
+  color: #004262;
+}
+
+/* =====================================================
+   3. TRAVEL PURPOSES
+   ===================================================== */
+.vc-purposes {
+  padding: 72px 0 64px;
+  background: #f7f8fa;
+}
+
+.vc-purpose-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.vc-purpose {
+  display: flex;
+  flex-direction: column;
+  min-height: 332px;
+  padding: 24px;
+}
+
+.vc-purpose-title {
+  margin: 28px 0 16px;
+}
+
+.vc-purpose-tag {
+  margin: auto 0 0;
+  padding: 8px;
+  background: #f2f4f6;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-align: center;
+  color: #41474e;
+}
+
+.vc-purpose .vc-card-text {
+  margin-bottom: 20px;
+}
+
+/* =====================================================
+   4. DESTINATIONS
+   ===================================================== */
+.vc-destinations {
+  padding: 72px 0 64px;
+  background: #ffffff;
+}
+
+.vc-dest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 33px 32px;
+  margin-top: 40px;
+}
+
+.vc-dest {
+  display: flex;
+  flex-direction: column;
+  min-height: 412px;
+  overflow: hidden;
+  background: #f2f4f6;
+  border-radius: 8px;
+}
+
+.vc-dest-photo {
+  position: relative;
+  height: 222px;
+  background: #eceef0;
+}
+
+.vc-dest-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 2px 10px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #004262;
+}
+
+.vc-dest-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 8px 24px 24px;
+}
+
+.vc-dest-body .vc-small-link {
+  padding-top: 14px;
+  border-top: 1px solid #e3e6ea;
+}
+
+.vc-dest-body .vc-card-text {
+  margin-bottom: 16px;
+}
+
+.vc-destinations .vc-center {
+  margin-top: 41px;
+}
+
+/* =====================================================
+   5. REQUIREMENTS
+   ===================================================== */
+.vc-requirements {
+  padding: 72px 0 64px;
+  background: #f7f8fa;
+}
+
+.vc-req-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.vc-req {
+  min-height: 213px;
+  padding: 24px;
+}
+
+.vc-req .vc-icon-box {
+  background: #e3eef8;
+}
+
+.vc-notice-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 16px;
+  background: #e6eefb;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 21px;
+  color: #191c1e;
+}
+
+.vc-notice-bar svg {
+  margin-top: 3px;
+  color: #004262;
+}
+
+/* =====================================================
+   6. DOCUMENTS
+   ===================================================== */
+.vc-documents {
+  padding: 78px 0 64px;
+  background: #ffffff;
+}
+
+.vc-docs-photo {
+  height: 480px;
+  background: #eceef0;
+}
+
+.vc-photo-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #004262;
+}
+
+.vc-photo-tag svg {
+  color: #7a5200;
+}
+
+.vc-doc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vc-doc-grid li {
+  padding: 12px 16px 12px 12px;
+  background: #f6f7f9;
+  border-radius: 4px;
+}
+
+.vc-doc-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #004262;
+}
+
+.vc-doc-text {
+  display: block;
+  margin-left: 22px;
+  font-size: 14px;
+  line-height: 21px;
+  color: #41474e;
+}
+
+.vc-docs-btn {
+  margin-top: 24px;
+}
+
+/* =====================================================
+   7. STEPS
+   ===================================================== */
+.vc-steps {
+  padding: 72px 0 64px;
+  background: #f7f8fa;
+}
+
+.vc-step-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vc-step {
+  display: flex;
+  flex-direction: column;
+  min-height: 216px;
+  padding: 24px 16px 16px;
+}
+
+.vc-step-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #7a5200;
+}
+
+.vc-step-title {
+  margin-top: 4px;
+}
+
+.vc-step-icon {
+  margin-top: auto;
+  padding-top: 16px;
+  box-sizing: content-box;
+  color: #41474e;
+}
+
+/* =====================================================
+   8. GUIDANCE
+   ===================================================== */
+.vc-guidance {
+  padding: 77px 0 64px;
+  background: #ffffff;
+}
+
+.vc-guide-photo {
+  height: 500px;
+  background: #eceef0;
+}
+
+.vc-light-caption {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  margin: 0;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 21px;
+  color: #41474e;
+}
+
+.vc-light-caption-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #004262;
+}
+
+.vc-guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vc-guide-list li {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background: #f6f7f9;
+  border-radius: 4px;
+}
+
+.vc-guide-title {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+  color: #004262;
+}
+
+/* =====================================================
+   9. LEGAL NOTICE
+   ===================================================== */
+.vc-notice {
+  padding: 40px 0;
+  background: #f7f8fa;
+}
+
+.vc-notice-box {
+  padding: 40px;
+  background: #e8f0fb;
+  border-radius: 8px;
+}
+
+.vc-notice-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vc-notice-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #004262;
+  color: #ffffff;
+}
+
+.vc-notice-head .vc-eyebrow {
+  margin: 0;
+}
+
+.vc-notice-title {
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 30px;
+  color: #004262;
+}
+
+.vc-notice-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 48px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vc-notice-list li {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 21px;
+  color: #41474e;
+}
+
+.vc-notice-list svg {
+  margin-top: 3px;
+  color: #004262;
+}
+
+.vc-footnote {
+  margin: 16px 0 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 16px;
+  color: #41474e;
+}
+
+/* =====================================================
+   10. FAQ (native <details>)
+   ===================================================== */
+.vc-faq {
+  padding: 78px 0 64px;
+  background: #ffffff;
+}
+
+.vc-faq-head {
+  max-width: 860px;
+}
+
+.vc-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-width: 832px;
+  margin: 40px auto 0;
+}
+
+.vc-faq-item {
+  background: #f6f7f9;
+  border-radius: 4px;
+}
+
+.vc-faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 12px 16px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #004262;
+  cursor: pointer;
+  list-style: none;
+}
+
+.vc-faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.vc-faq-icon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: #41474e;
+  transition: transform 0.2s ease;
+}
+
+.vc-faq-item[open] .vc-faq-icon {
+  transform: rotate(180deg);
+}
+
+.vc-faq-answer {
+  margin: -4px 0 0;
+  padding: 0 16px 16px;
+  font-size: 14px;
+  line-height: 23px;
+  color: #41474e;
+}
+
+/* =====================================================
+   11. OTHER SERVICES
+   ===================================================== */
+.vc-other {
+  padding: 72px 0 64px;
+  background: #f7f8fa;
+}
+
+.vc-other .vc-intro-left {
+  max-width: none;
+}
+
+.vc-other-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.vc-other-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 204px;
+  padding: 16px;
+}
+
+.vc-other-card .vc-small-link {
+  padding-top: 16px;
+  font-size: 11.5px;
+}
+
+/* =====================================================
+   12. CTA (dark)
+   ===================================================== */
+.vc-cta {
+  padding: 65px 0;
+  background: #173f5a;
+}
+
+.vc-cta-grid {
+  display: grid;
+  grid-template-columns: 1fr 461px;
+  gap: 32px;
+  align-items: center;
+}
+
+.vc-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #fcc85a;
+}
+
+.vc-cta-title {
+  max-width: 660px;
+  margin: 0 0 24px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 62px;
+  letter-spacing: -1.6px;
+  color: #ffffff;
+}
+
+.vc-cta-text {
+  max-width: 540px;
+  margin: 0 0 32px;
+  font-size: 18px;
+  line-height: 29px;
+  color: #cfe0eb;
+}
+
+.vc-cta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 36px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.vc-cta-badges span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vc-cta-photo {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #004262;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+/* Laptop */
+@media (max-width: 1200px) {
+  .vc-container {
+    padding: 0 32px;
+  }
+  .vc-purpose-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .vc-step-grid,
+  .vc-other-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .vc-hero-grid,
+  .vc-about-grid,
+  .vc-split,
+  .vc-cta-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .vc-dest-grid,
+  .vc-req-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .vc-hero-title,
+  .vc-cta-title {
+    font-size: 44px;
+    line-height: 52px;
+  }
+  .vc-row-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .vc-notice-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .vc-container {
+    padding: 0 16px;
+  }
+  .vc-hero,
+  .vc-about,
+  .vc-purposes,
+  .vc-destinations,
+  .vc-requirements,
+  .vc-documents,
+  .vc-steps,
+  .vc-guidance,
+  .vc-faq,
+  .vc-other,
+  .vc-cta {
+    padding: 48px 0;
+  }
+  .vc-hero-title,
+  .vc-cta-title {
+    font-size: 34px;
+    line-height: 42px;
+    letter-spacing: -0.8px;
+  }
+  .vc-hero-text,
+  .vc-about-text,
+  .vc-cta-text {
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .vc-h2 {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -0.5px;
+  }
+  .vc-btn,
+  .vc-btn-navy {
+    width: 100%;
+    white-space: normal;
+  }
+  .vc-about-cards,
+  .vc-points,
+  .vc-purpose-grid,
+  .vc-dest-grid,
+  .vc-req-grid,
+  .vc-doc-grid,
+  .vc-step-grid,
+  .vc-other-grid {
+    grid-template-columns: 1fr;
+  }
+  .vc-hero-photo,
+  .vc-about-photo,
+  .vc-docs-photo,
+  .vc-guide-photo,
+  .vc-cta-photo {
+    height: 300px;
+  }
+  .vc-purpose,
+  .vc-dest,
+  .vc-req,
+  .vc-step,
+  .vc-other-card {
+    min-height: 0;
+  }
+  .vc-notice-box {
+    padding: 24px 20px;
+  }
+  .vc-faq-question {
+    font-size: 15px;
+    line-height: 22px;
+  }
+}

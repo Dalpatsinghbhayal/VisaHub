@@ -1,0 +1,633 @@
+/* =====================================================
+   COOKIE PREFERENCES — styles for /cookies
+   Imported once in app/cookies/page.jsx.
+   Every class starts with "ck-" so nothing clashes.
+
+   Parts:
+   1. Shared                4. Summary panel (right)
+   2. Hero                  5. Purposes
+   3. Manage panel + switch 6. More info boxes + Responsive
+   ===================================================== */
+
+/* =====================================================
+   1. SHARED
+   ===================================================== */
+.ck-page {
+  padding-bottom: 64px;
+  background: #f8f9fb;
+  color: #191c1e;
+}
+
+.ck-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+
+.ck-navy { color: #004262; }
+
+.ck-icon-12 { width: 12px; height: 12px; flex-shrink: 0; }
+.ck-icon-14 { width: 14px; height: 14px; flex-shrink: 0; }
+.ck-icon-18 { width: 18px; height: 18px; flex-shrink: 0; }
+
+.ck-eyebrow {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #41474e;
+}
+
+.ck-eyebrow-icon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #004262;
+}
+
+.ck-h2 {
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.9px;
+  color: #004262;
+}
+
+.ck-h2-wide { max-width: 600px; }
+
+/* Buttons */
+.ck-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.ck-btn:disabled { opacity: 0.7; cursor: wait; }
+
+.ck-btn-gold { background: #ffba31; color: #271900; }
+.ck-btn-gold:hover:not(:disabled) { background: #f6ab14; }
+
+.ck-btn-grey { background: #e6e8ea; color: #004262; }
+.ck-btn-grey:hover:not(:disabled) { background: #dadde0; }
+
+.ck-btn-navy { background: #004262; color: #ffffff; }
+.ck-btn-navy:hover:not(:disabled) { background: #0a5680; }
+
+/* Keyboard focus ring */
+.ck-page a:focus-visible,
+.ck-page button:focus-visible,
+.ck-page summary:focus-visible,
+.ck-switch:focus-visible {
+  outline: 2px solid #215a7d;
+  outline-offset: 2px;
+}
+
+/* =====================================================
+   2. HERO
+   ===================================================== */
+.ck-hero {
+  padding: 46px 0 48px;
+}
+
+.ck-hero-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.ck-title {
+  margin: 0 0 12px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 62px;
+  font-weight: 600;
+  line-height: 68px;
+  letter-spacing: -2px;
+  color: #004262;
+}
+
+.ck-hero-text {
+  max-width: 660px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 29px;
+  color: #41474e;
+}
+
+.ck-standard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  margin: 0 0 8px;
+  padding: 10px 16px;
+  background: #eef0f2;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 18px;
+  color: #41474e;
+}
+
+.ck-standard svg { color: #004262; }
+
+.ck-standard strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #191c1e;
+}
+
+/* =====================================================
+   LAYOUT: manage panel + summary
+   ===================================================== */
+.ck-layout {
+  display: grid;
+  grid-template-columns: 1fr 363px;
+  gap: 32px;
+  align-items: start;
+}
+
+/* =====================================================
+   3. MANAGE PANEL
+   ===================================================== */
+.ck-panel {
+  min-width: 0;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 44, 63, 0.05);
+}
+
+.ck-panel-text {
+  max-width: 600px;
+  margin: 12px 0 40px;
+  font-size: 16px;
+  line-height: 24px;
+  color: #41474e;
+}
+
+.ck-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ck-error {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  background: #fdecec;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #8c1d1d;
+}
+
+.ck-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+/* ----- one category box ----- */
+.ck-category {
+  padding: 24px;
+  background: #f2f4f6;
+  border-radius: 8px;
+}
+
+.ck-cat-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ck-cat-num {
+  margin: 0 0 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #41474e;
+}
+
+.ck-cat-title {
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+  color: #191c1e;
+}
+
+.ck-cat-text {
+  max-width: 500px;
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: #41474e;
+}
+
+.ck-switch-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ck-badge {
+  padding: 3px 10px;
+  background: #d6e7f8;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #41474e;
+}
+
+.ck-state {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #41474e;
+}
+
+.ck-state-on { color: #15803d; }
+
+/* ----- the switch: a real checkbox drawn as a track + knob ----- */
+.ck-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  margin: 0;
+  flex-shrink: 0;
+  appearance: none;
+  border-radius: 9999px;
+  background: #e1e3e5;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ck-switch::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.ck-switch:checked { background: #3e6b84; }
+.ck-switch:checked::before { transform: translateX(20px); }
+.ck-switch:disabled { cursor: not-allowed; }
+
+.ck-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 18px 0 0;
+  font-size: 14px;
+  color: #41474e;
+}
+
+.ck-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ck-tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 29px;
+  padding: 0 8px;
+  background: #ffffff;
+  border-radius: 2px;
+  font-size: 14px;
+  color: #41474e;
+}
+
+.ck-tags svg { color: #004262; }
+
+/* ----- View Details (native <details>) ----- */
+.ck-details { margin-top: 20px; }
+
+.ck-details summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #004262;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ck-details summary::-webkit-details-marker { display: none; }
+
+.ck-details-icon { transition: transform 0.2s ease; }
+.ck-details[open] .ck-details-icon { transform: rotate(180deg); }
+
+.ck-details-text {
+  margin: 12px 0 0;
+  padding: 12px;
+  background: #ffffff;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 21px;
+  color: #41474e;
+}
+
+.ck-table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 4px;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.ck-table th,
+.ck-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #eceef0;
+  color: #41474e;
+}
+
+.ck-table thead th {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #191c1e;
+}
+
+.ck-table tbody tr:last-child th,
+.ck-table tbody tr:last-child td { border-bottom: none; }
+
+.ck-table code {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #004262;
+}
+
+/* =====================================================
+   4. SUMMARY PANEL (sticky on desktop)
+   ===================================================== */
+.ck-summary {
+  position: sticky;
+  top: 100px;
+  padding: 24px;
+  background: #f2f4f6;
+  border-radius: 12px;
+}
+
+.ck-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.ck-summary-title {
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #004262;
+}
+
+.ck-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 20px;
+  padding: 3px 8px;
+  border-radius: 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.ck-status-warn { background: #ffdea8; color: #5c4300; }
+.ck-status-ok { background: #dcf5e6; color: #15803d; }
+
+.ck-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ck-summary-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  background: #ffffff;
+  border-radius: 2px;
+  font-size: 14px;
+  color: #191c1e;
+}
+
+.ck-sum-state {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #41474e;
+}
+
+.ck-sum-always { color: #004262; }
+.ck-sum-on { color: #15803d; }
+
+/* =====================================================
+   5. PURPOSES
+   ===================================================== */
+.ck-purposes {
+  padding: 104px 0 0;
+}
+
+.ck-purpose-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.ck-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+  border-radius: 2px;
+  background: #d6e7f8;
+  color: #004262;
+}
+
+.ck-purpose-title {
+  margin: 0 0 10px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #191c1e;
+}
+
+.ck-purpose-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: #41474e;
+}
+
+/* =====================================================
+   6. MORE INFO BOXES
+   ===================================================== */
+.ck-more-section { padding-top: 64px; }
+
+.ck-more,
+.ck-need {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 40px;
+  border-radius: 8px;
+}
+
+.ck-more {
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 44, 63, 0.05);
+}
+
+.ck-need {
+  margin-top: 64px;
+  background: #f2f4f6;
+}
+
+.ck-box-title {
+  margin: 0 0 6px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  color: #004262;
+}
+
+.ck-more-text {
+  max-width: 600px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: #41474e;
+}
+
+.ck-more-small {
+  max-width: 600px;
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: #41474e;
+}
+
+.ck-more-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 12px;
+  max-width: 340px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ck-chip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 16px;
+  background: #f2f4f6;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #004262;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.ck-chip-link:hover { background: #e3e7ea; }
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+/* Laptop */
+@media (max-width: 1200px) {
+  .ck-container { padding: 0 32px; }
+  .ck-purpose-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Tablet: summary goes on top of the panel */
+@media (max-width: 1024px) {
+  .ck-layout { grid-template-columns: 1fr; }
+  .ck-summary { position: static; order: -1; }
+  .ck-hero-row { flex-direction: column; align-items: flex-start; }
+  .ck-title { font-size: 48px; line-height: 54px; }
+  .ck-more,
+  .ck-need { flex-direction: column; align-items: flex-start; }
+  .ck-more-links { justify-content: flex-start; max-width: none; }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .ck-container { padding: 0 16px; }
+  .ck-hero { padding: 32px 0; }
+  .ck-title { font-size: 36px; line-height: 42px; letter-spacing: -1px; }
+  .ck-hero-text { font-size: 16px; line-height: 26px; }
+  .ck-h2 { font-size: 28px; line-height: 34px; letter-spacing: -0.5px; }
+  .ck-panel,
+  .ck-more,
+  .ck-need { padding: 24px 16px; }
+  .ck-category { padding: 20px 16px; }
+  .ck-actions .ck-btn { width: 100%; }
+  .ck-cat-top { flex-direction: column-reverse; gap: 8px; }
+  .ck-purposes { padding-top: 64px; }
+  .ck-purpose-grid { grid-template-columns: 1fr; gap: 24px; }
+  .ck-need { margin-top: 40px; }
+  .ck-table { font-size: 12.5px; }
+  .ck-table th,
+  .ck-table td { padding: 6px 8px; }
+}

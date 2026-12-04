@@ -1,0 +1,922 @@
+/* =====================================================
+   APPLY FOR VISA PAGE — styles for /apply
+   Imported once in app/apply/page.jsx.
+   Every class starts with "ap-" so nothing clashes.
+
+   Parts (top to bottom):
+   1. Hero + feature strip
+   2. Wizard card (stepper, form, summary, help)
+   3. FAQ
+   4. CTA band
+   ===================================================== */
+
+/* =====================================================
+   SHARED
+   ===================================================== */
+.ap-page {
+  background: #f8f9fb;
+}
+
+.ap-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+
+.ap-cover { object-fit: cover; }
+
+/* Icon sizes */
+.ap-icon-12 { width: 12px; height: 12px; flex-shrink: 0; }
+.ap-icon-14 { width: 14px; height: 14px; flex-shrink: 0; }
+.ap-icon-16 { width: 16px; height: 16px; flex-shrink: 0; }
+
+.ap-eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #41474e;
+}
+
+.ap-eyebrow-navy { color: #004262; }
+
+.ap-h2 {
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 44px;
+  letter-spacing: -0.9px;
+  color: #004262;
+}
+
+.ap-intro {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: #41474e;
+}
+
+.ap-center-head {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Buttons */
+.ap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ap-btn:disabled { opacity: 0.7; cursor: wait; }
+
+.ap-btn-yellow { background: #ffba31; color: #271900; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+.ap-btn-yellow:hover:not(:disabled) { background: #f6ab14; }
+
+.ap-btn-navy { background: #004262; color: #ffffff; }
+.ap-btn-navy:hover { background: #0b5479; }
+
+.ap-btn-white { background: #ffffff; color: #004262; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
+.ap-btn-white:hover { background: #f2f4f6; }
+
+.ap-btn-grey { background: #e6e8ea; color: #004262; }
+.ap-btn-grey:hover { background: #dadcde; }
+
+/* Keyboard focus ring */
+.ap-page a:focus-visible,
+.ap-page button:focus-visible,
+.ap-page select:focus-visible,
+.ap-page input:focus-visible,
+.ap-purpose:focus-within {
+  outline: 2px solid #215a7d;
+  outline-offset: 2px;
+}
+
+/* =====================================================
+   1. HERO
+   ===================================================== */
+.ap-hero {
+  padding-top: 80px;
+}
+
+/* soft blue glow behind the title */
+.ap-hero-glow {
+  padding: 32px 24px 28px;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 50% 30%, #e7f0fa 0%, rgba(231, 240, 250, 0) 70%);
+  text-align: center;
+}
+
+.ap-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px;
+  background: #e6e8ea;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #004262;
+}
+
+.ap-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f5b230;
+}
+
+.ap-hero-title {
+  max-width: 760px;
+  margin: 16px auto 18px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 58px;
+  font-weight: 700;
+  line-height: 61px;
+  letter-spacing: -2px;
+  color: #004262;
+}
+
+.ap-hero-text {
+  max-width: 650px;
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 29px;
+  color: #41474e;
+}
+
+.ap-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  max-width: 768px;
+  margin: 10px auto 0;
+  padding: 12px 24px;
+  background: #ffffff;
+  border-radius: 8px 8px 0 0;
+  list-style: none;
+}
+
+.ap-features li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #191c1e;
+}
+
+.ap-features svg {
+  color: #004262;
+}
+
+/* =====================================================
+   2. WIZARD CARD
+   ===================================================== */
+.ap-card {
+  padding: 80px 40px 40px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px -20px rgba(15, 44, 63, 0.18);
+}
+
+/* ----- stepper ----- */
+.ap-stepper {
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.ap-step-line {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  left: 20px;
+  height: 2px;
+  background: #e2e4e6;
+}
+
+.ap-step-line span {
+  display: block;
+  height: 100%;
+  background: #004262;
+  transition: width 0.3s ease;
+}
+
+.ap-steps {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ap-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.ap-step:first-child { align-items: flex-start; }
+.ap-step:last-child { align-items: flex-end; }
+
+.ap-step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #e6e8ea;
+  font-size: 12px;
+  font-weight: 700;
+  color: #41474e;
+}
+
+.ap-step-active .ap-step-num,
+.ap-step-done .ap-step-num {
+  background: #004262;
+  color: #ffffff;
+}
+
+.ap-step-label {
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  color: #41474e;
+}
+
+.ap-step-active .ap-step-label {
+  font-weight: 700;
+  color: #004262;
+}
+
+/* ----- form + sidebar ----- */
+.ap-layout {
+  display: grid;
+  grid-template-columns: 1fr 336px;
+  gap: 32px;
+  align-items: start;
+}
+
+.ap-main {
+  min-width: 0;
+}
+
+.ap-phase {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #41474e;
+}
+
+.ap-phase-chip {
+  padding: 1px 8px;
+  background: #271900;
+  border-radius: 2px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #ffba31;
+}
+
+.ap-title {
+  margin: 4px 0 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 44px;
+  letter-spacing: -0.9px;
+  color: #004262;
+}
+
+.ap-subtitle {
+  margin: 0 0 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e4e6;
+  font-size: 16px;
+  line-height: 24px;
+  color: #41474e;
+}
+
+.ap-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.ap-field {
+  min-width: 0;
+  margin: 0 0 24px;
+}
+
+.ap-fieldset {
+  padding: 0;
+  border: none;
+}
+
+.ap-label-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ap-label {
+  display: block;
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: #191c1e;
+}
+
+.ap-required {
+  color: #ba1a1a;
+}
+
+.ap-note {
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  color: #41474e;
+}
+
+/* select / input with an icon on the left */
+.ap-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  background: #f2f4f6;
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+
+.ap-select:focus-within {
+  border-color: #215a7d;
+}
+
+.ap-field-icon {
+  position: absolute;
+  left: 14px;
+  color: #004262;
+  pointer-events: none;
+}
+
+.ap-select select,
+.ap-select input {
+  width: 100%;
+  height: 100%;
+  padding: 0 36px 0 40px;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 16px;
+  color: #191c1e;
+  appearance: none; /* hide the browser arrow, we draw our own */
+  cursor: pointer;
+}
+
+.ap-date input {
+  padding-right: 12px;
+  appearance: auto;
+}
+
+.ap-chevron {
+  position: absolute;
+  right: 14px;
+  color: #41474e;
+  pointer-events: none;
+}
+
+.ap-select [aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1px #ba1a1a;
+}
+
+.ap-error {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: #ba1a1a;
+}
+
+/* ----- purpose tiles (radio buttons) ----- */
+.ap-purposes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px 13px;
+}
+
+.ap-purpose {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  background: #f2f4f6;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #191c1e;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ap-purpose:hover {
+  background: #e6e8ea;
+}
+
+/* hide the round radio dot, the whole tile is clickable */
+.ap-purpose input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ap-purpose svg {
+  color: #41474e;
+}
+
+.ap-purpose-active,
+.ap-purpose-active:hover {
+  background: #cfe5fa;
+  color: #004262;
+}
+
+.ap-purpose-active svg {
+  color: #004262;
+}
+
+/* ----- travellers counter ----- */
+.ap-counter {
+  gap: 8px;
+  padding-right: 10px;
+}
+
+.ap-counter-text {
+  flex: 1;
+  padding-left: 38px;
+  font-size: 16px;
+  color: #191c1e;
+}
+
+.ap-count-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: #ffffff;
+  border: none;
+  border-radius: 2px;
+  color: #004262;
+  cursor: pointer;
+}
+
+.ap-count-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ap-count {
+  min-width: 20px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #004262;
+}
+
+.ap-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 24px;
+  border-top: 1px solid #e2e4e6;
+}
+
+.ap-actions-left {
+  justify-content: flex-start;
+}
+
+.ap-next .ap-title {
+  font-size: 30px;
+  line-height: 38px;
+}
+
+/* ----- summary ----- */
+.ap-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ap-side-box {
+  padding: 24px;
+  background: #f2f4f6;
+  border-radius: 4px;
+}
+
+.ap-summary-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e4e6;
+}
+
+.ap-summary-title {
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #004262;
+}
+
+.ap-summary-sub {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #41474e;
+}
+
+.ap-drafting {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 1px 8px;
+  background: #271900;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #ffba31;
+}
+
+.ap-drafting-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffba31;
+}
+
+.ap-summary-list {
+  margin: 0;
+  padding: 16px 0;
+}
+
+.ap-summary-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.ap-summary-list dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #41474e;
+}
+
+.ap-summary-list dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  color: #004262;
+}
+
+.ap-summary-note {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 16px;
+  background: #eceef0;
+  border-radius: 2px;
+  font-size: 14px;
+  line-height: 21px;
+  color: #41474e;
+}
+
+.ap-summary-note svg {
+  margin-top: 3px;
+}
+
+/* ----- help (inside the same grey box) ----- */
+.ap-help {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #e2e4e6;
+}
+
+.ap-help-title {
+  margin: 0 0 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #004262;
+}
+
+.ap-help-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ap-help-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px;
+  background: #ffffff;
+  border-radius: 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #191c1e;
+  text-decoration: none;
+}
+
+.ap-help-item:hover {
+  background: #f8f9fb;
+}
+
+.ap-help-chat {
+  color: #004262;
+}
+
+.ap-online {
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.ap-help-links {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0 0;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.ap-help-links a {
+  color: #004262;
+  text-decoration: none;
+}
+
+.ap-help-links a:hover {
+  text-decoration: underline;
+}
+
+/* ----- promo card ----- */
+.ap-promo {
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px -4px rgba(15, 44, 63, 0.15);
+}
+
+.ap-promo-photo {
+  position: relative;
+  height: 176px;
+  background: #0f2c3f;
+}
+
+.ap-promo-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  padding: 40px 16px 16px;
+  background: linear-gradient(180deg, rgba(0, 66, 98, 0) 0%, rgba(0, 66, 98, 0.92) 70%);
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.ap-promo-label {
+  display: block;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #ffba31;
+}
+
+.ap-promo-text {
+  margin: 0;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 21px;
+  color: #41474e;
+}
+
+/* =====================================================
+   3. FAQ (native <details>)
+   ===================================================== */
+.ap-faq {
+  padding: 64px 0;
+}
+
+.ap-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  max-width: 768px;
+  margin: 32px auto 0;
+}
+
+.ap-faq-item {
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(15, 44, 63, 0.06);
+}
+
+.ap-faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 66px;
+  padding: 12px 20px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #004262;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ap-faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.ap-faq-icon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: #004262;
+  transition: transform 0.2s ease;
+}
+
+.ap-faq-item[open] .ap-faq-icon {
+  transform: rotate(180deg);
+}
+
+.ap-faq-answer {
+  margin: 0;
+  padding: 0 20px 18px;
+  font-size: 15px;
+  line-height: 24px;
+  color: #41474e;
+}
+
+/* =====================================================
+   4. CTA BAND
+   ===================================================== */
+.ap-cta {
+  padding: 56px 0;
+  background: #ebf3f9;
+}
+
+.ap-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.ap-cta-text {
+  max-width: 660px;
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: #41474e;
+}
+
+.ap-cta-buttons {
+  display: flex;
+  flex-shrink: 0;
+  gap: 16px;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+/* Laptop */
+@media (max-width: 1200px) {
+  .ap-container {
+    padding: 0 32px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .ap-layout {
+    grid-template-columns: 1fr;
+  }
+  .ap-hero-title {
+    font-size: 44px;
+    line-height: 50px;
+  }
+  .ap-step-label {
+    display: none; /* numbers only, labels would overlap */
+  }
+  .ap-cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .ap-container {
+    padding: 0 16px;
+  }
+  .ap-hero {
+    padding-top: 40px;
+  }
+  .ap-hero-title {
+    font-size: 34px;
+    line-height: 40px;
+    letter-spacing: -1px;
+  }
+  .ap-hero-text {
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .ap-card {
+    padding: 32px 16px 24px;
+  }
+  .ap-step-num {
+    width: 32px;
+    height: 32px;
+  }
+  .ap-step-line {
+    top: 16px;
+  }
+  .ap-title,
+  .ap-h2 {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -0.5px;
+  }
+  .ap-grid-2,
+  .ap-purposes {
+    grid-template-columns: 1fr;
+  }
+  .ap-btn {
+    width: 100%;
+  }
+  .ap-cta-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+  .ap-faq-question {
+    min-height: 0;
+    font-size: 15px;
+    line-height: 22px;
+  }
+}

@@ -1,6 +1,8 @@
 /* =====================================================
    EXPLORE DESTINATIONS - CENTRALIZED DATA
    Add new destinations by creating entries in the countries array.
+   Each country card links to /destinations/<name in small letters with "-">
+   e.g. "South Korea" -> /destinations/south-korea
    ===================================================== */
 
 // Available region filter options
@@ -89,8 +91,16 @@ export const popular = [
   },
 ];
 
-// Country Directory (12 countries currently available)
+// Country Directory (13 countries currently available)
 export const countries = [
+  {
+    name: "France",
+    flag: "🇫🇷",
+    region: "Europe",
+    tags: ["Schengen Type C", "Long-Stay VLS-TS"],
+    categories: ["Tourist", "Business", "Student", "Transit"],
+    text: "France-Visas portal guidance, TLScontact / VFS appointments, and Schengen short-stay filings.",
+  },
   {
     name: "Germany",
     flag: "🇩🇪",
@@ -186,6 +196,14 @@ export const countries = [
     tags: ["Brazil e-Visa", "VIVIS Tourist"],
     categories: ["Tourist", "Business"],
     text: "Electronic visitor visa filings, proof of return passage, and bank statement checks.",
+  },
+  {
+    name: "Singapore",
+    flag: "🇸🇬",
+    region: "Asia",
+    tags: ["ICA e-Visa", "SG Arrival Card"],
+    categories: ["Tourist", "Business", "Transit"],
+    text: "Electronic short-stay visit passes, SG Arrival Card filings, and authorised agent guidance.",
   },
 ];
 

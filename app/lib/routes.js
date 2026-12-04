@@ -1,29 +1,50 @@
 /* =====================================================
    CENTRALIZED ROUTE REGISTRY
-   Keeps navigation links consistent and prevents Next.js
-   from prefetching routes that have not been built yet.
-   Add new page paths to IMPLEMENTED_ROUTES as you create them.
+   Keeps navigation links, prefetching, and sitemap in sync.
    ===================================================== */
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://thevisahub.com";
 
-export const IMPLEMENTED_ROUTES = new Set([
+export const PUBLIC_INDEXABLE_ROUTES = [
   "/",
   "/about",
+  "/blogs",
+  "/book-consultation",
+  "/contact",
+  "/cookies",
   "/destinations",
+  "/help-center",
   "/how-it-works",
+  "/privacy",
+  "/security",
+  "/terms",
   "/visa-services",
+];
+
+export const IMPLEMENTED_ROUTES = new Set([
+  ...PUBLIC_INDEXABLE_ROUTES,
+  "/apply",
+  "/track",
+  "/login",
+  "/register",
+  "/forgot-password",
+  "/reset-password",
+  "/verify-email",
 ]);
+
+const DYNAMIC_PREFIXES = ["/destinations/", "/visa-services/", "/blogs/"];
 
 /**
  * Returns undefined (default Next.js prefetch) for live routes
- * and false for placeholder routes so the browser avoids 404 prefetches.
+ * and false for unbuilt routes so the browser avoids 404 prefetches.
  */
 export function getPrefetchSetting(href) {
   if (!href || href.startsWith("#")) return undefined;
   const path = href.split(/[?#]/)[0];
-  return IMPLEMENTED_ROUTES.has(path) ? undefined : false;
+  if (IMPLEMENTED_ROUTES.has(path)) return undefined;
+  if (DYNAMIC_PREFIXES.some((prefix) => path.startsWith(prefix))) return undefined;
+  return false;
 }
 
 export const NAV_LINKS = [

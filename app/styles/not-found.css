@@ -1,0 +1,573 @@
+/* =====================================================
+   404 PAGE — styles for app/not-found.jsx
+   Every class starts with "nf-" so nothing clashes.
+
+   Sections (top to bottom):
+   1. Hero (404 + search + route card)
+   2. Routes ("Let's Get You Back on Track")
+   3. Help band (navy)
+   ===================================================== */
+
+/* =====================================================
+   SHARED
+   ===================================================== */
+.nf-page {
+  background: #ffffff;
+  color: #191c1e;
+}
+
+.nf-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+
+.nf-cover { object-fit: cover; }
+.nf-gold { color: #f5b230; }
+
+.nf-icon-14 { width: 14px; height: 14px; flex-shrink: 0; }
+.nf-icon-16 { width: 16px; height: 16px; flex-shrink: 0; }
+.nf-icon-18 { width: 18px; height: 18px; flex-shrink: 0; }
+.nf-icon-20 { width: 20px; height: 20px; flex-shrink: 0; }
+
+.nf-eyebrow {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #41474e;
+}
+
+.nf-h2 {
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.9px;
+  color: #191c1e;
+}
+
+/* Buttons */
+.nf-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.nf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 2px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.nf-btn-yellow {
+  min-width: 236px;
+  background: #ffba31;
+  color: #271900;
+  box-shadow: 0 6px 12px -6px rgba(255, 186, 49, 0.8);
+}
+.nf-btn-yellow:hover { background: #f6ab14; }
+
+.nf-btn-grey { background: #eef1f4; color: #004262; }
+.nf-btn-grey:hover { background: #e2e7ec; }
+
+.nf-btn-white { height: 42px; background: #ffffff; color: #004262; }
+.nf-btn-white:hover { background: #eef3f8; }
+
+.nf-btn-glass { height: 42px; background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+.nf-btn-glass:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* Keyboard focus ring */
+.nf-page a:focus-visible,
+.nf-page button:focus-visible {
+  outline: 2px solid #215a7d;
+  outline-offset: 2px;
+}
+
+/* =====================================================
+   1. HERO
+   ===================================================== */
+.nf-hero {
+  padding: 66px 0 56px;
+  /* light blue glow top-left, soft peach glow right */
+  background:
+    radial-gradient(circle at 0% 0%, #e6f0fb 0%, rgba(230, 240, 251, 0) 40%),
+    radial-gradient(circle at 100% 45%, #fdf1e3 0%, rgba(253, 241, 227, 0) 22%),
+    #f6f8fa;
+}
+
+.nf-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 462px;
+  gap: 64px;
+  align-items: center;
+}
+
+.nf-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 30px;
+  padding: 5px 16px;
+  background: #e6e8ea;
+  border-radius: 9999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #004262;
+}
+
+.nf-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f5b230;
+}
+
+/* big "404" */
+.nf-code {
+  display: flex;
+  gap: 14px;
+  margin: 0 0 16px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 130px;
+  font-weight: 700;
+  line-height: 100px;
+  letter-spacing: -2px;
+  color: #004262;
+}
+
+.nf-zero {
+  position: relative;
+  color: #f5b230;
+}
+
+/* small navy dot on the top-right of the "0" */
+.nf-zero::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: 4px;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #f6f8fa;
+  border-radius: 50%;
+  background: #004262;
+}
+
+.nf-title {
+  max-width: 560px;
+  margin: 0 0 16px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 45px;
+  letter-spacing: -1px;
+  color: #191c1e;
+}
+
+.nf-text {
+  max-width: 590px;
+  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 29px;
+  color: #41474e;
+}
+
+.nf-small {
+  max-width: 470px;
+  margin: 0 0 40px;
+  font-size: 14px;
+  line-height: 21px;
+  color: #41474e;
+}
+
+/* ----- fast search card ----- */
+.nf-search {
+  max-width: 576px;
+  margin-top: 40px;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px -8px rgba(15, 44, 63, 0.2);
+}
+
+.nf-search-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.nf-search-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #191c1e;
+}
+
+.nf-search-label svg { color: #004262; }
+
+.nf-search-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #41474e;
+}
+
+.nf-search-row {
+  display: flex;
+  gap: 8px;
+}
+
+.nf-search-box {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  background: #f2f4f6;
+  border-radius: 2px;
+  color: #41474e;
+}
+
+.nf-search-box:focus-within { box-shadow: 0 0 0 2px #215a7d; }
+
+.nf-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  color: #191c1e;
+}
+
+.nf-search-input:focus { outline: none; }
+.nf-search-input::placeholder { color: #6b7279; }
+
+.nf-search-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 2px;
+  background: #004262;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.nf-search-btn:hover { background: #0a5680; }
+
+/* ----- route card (photo + stats) ----- */
+.nf-card {
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 25px 40px -16px rgba(15, 44, 63, 0.3);
+}
+
+.nf-card-photo {
+  position: relative;
+  height: 345px;
+  background: linear-gradient(180deg, #dbe7ef 0%, #c9d3da 50%, #4a5662 100%);
+}
+
+.nf-status {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 2px;
+}
+
+.nf-status-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #d6e7f8;
+  color: #004262;
+}
+
+.nf-status-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 16px;
+  color: #41474e;
+}
+
+.nf-status-text strong {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #004262;
+}
+
+.nf-status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: #f2f4f6;
+  border-radius: 2px;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #6b7279;
+}
+
+.nf-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 16px 12px;
+  text-align: center;
+}
+
+.nf-stats dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #41474e;
+}
+
+.nf-stats dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #004262;
+}
+
+.nf-stats .nf-stat-gold { color: #7a5200; }
+
+/* =====================================================
+   2. ROUTES
+   ===================================================== */
+.nf-routes {
+  padding: 80px 0 64px;
+  background: #f2f4f6;
+}
+
+.nf-routes-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.nf-routes-intro {
+  max-width: 450px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: #41474e;
+}
+
+.nf-route-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.nf-route {
+  display: flex;
+  flex-direction: column;
+  min-height: 272px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(15, 44, 63, 0.05);
+}
+
+.nf-route-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 2px;
+  background: #eceef0;
+  color: #004262;
+}
+
+.nf-route-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 24px 0 6px;
+}
+
+.nf-route-title {
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #191c1e;
+}
+
+.nf-route-num {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #41474e;
+}
+
+.nf-route-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: #41474e;
+}
+
+.nf-route-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #004262;
+  text-decoration: none;
+}
+
+.nf-route-link:hover { text-decoration: underline; }
+
+/* =====================================================
+   3. HELP BAND
+   ===================================================== */
+.nf-help-section {
+  padding: 40px 0 44px;
+}
+
+.nf-help {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 40px;
+  background: linear-gradient(135deg, #003f5f 0%, #0b4d70 100%);
+  border-radius: 6px;
+  box-shadow: 0 20px 30px -18px rgba(0, 66, 98, 0.6);
+}
+
+.nf-help-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #ffba31;
+}
+
+.nf-help-title {
+  margin: 0 0 6px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  color: #ffffff;
+}
+
+.nf-help-text {
+  max-width: 630px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: #8ec5ea;
+}
+
+.nf-help-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+/* Laptop */
+@media (max-width: 1200px) {
+  .nf-container { padding: 0 32px; }
+  .nf-route-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .nf-help { flex-direction: column; align-items: flex-start; }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .nf-hero-grid { grid-template-columns: 1fr; gap: 48px; }
+  .nf-card { max-width: 520px; }
+  .nf-routes-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .nf-container { padding: 0 16px; }
+  .nf-hero { padding: 40px 0 48px; }
+  .nf-routes { padding: 48px 0; }
+  .nf-code { font-size: 96px; line-height: 80px; }
+  .nf-title { font-size: 30px; line-height: 36px; }
+  .nf-text { font-size: 16px; line-height: 26px; }
+  .nf-h2 { font-size: 28px; line-height: 34px; }
+  .nf-btn,
+  .nf-btn-yellow { width: 100%; min-width: 0; }
+  .nf-search-row { flex-direction: column; }
+  .nf-search-btn { justify-content: center; }
+  .nf-search-tag { display: none; }
+  .nf-card-photo { height: 260px; }
+  .nf-status-tag { display: none; }
+  .nf-stats { gap: 12px 0; grid-template-columns: 1fr 1fr; }
+  .nf-route-grid { grid-template-columns: 1fr; }
+  .nf-route { min-height: 0; }
+  .nf-help { padding: 24px 16px; }
+  .nf-help-buttons { width: 100%; }
+}

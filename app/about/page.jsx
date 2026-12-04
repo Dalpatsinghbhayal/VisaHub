@@ -17,7 +17,7 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <>
+    <main>
       <AboutHero />
       <AboutStory />
       <AboutMission />
@@ -26,6 +26,6 @@ export default function AboutPage() {
       <AboutAdvantage />
       <AboutCommitment />
       <AboutCTA />
-    </>
+    </main>
   );
 }

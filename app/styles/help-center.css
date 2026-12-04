@@ -1,0 +1,798 @@
+/* =====================================================
+   HELP CENTER — styles for /help-center
+   Imported once in app/help-center/page.jsx.
+   Every class starts with "hc-" so nothing clashes.
+
+   Sections (top to bottom):
+   1. Hero + search      4. Resources
+   2. Categories         5. Still Have Questions
+   3. FAQ + tabs         6. CTA (navy)
+   ===================================================== */
+
+/* =====================================================
+   SHARED
+   ===================================================== */
+.hc-page {
+  background: #f2f4f6;
+  color: #191c1e;
+}
+
+.hc-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+
+.hc-cover { object-fit: cover; }
+
+.hc-icon-14 { width: 14px; height: 14px; flex-shrink: 0; }
+.hc-icon-16 { width: 16px; height: 16px; flex-shrink: 0; }
+.hc-icon-18 { width: 18px; height: 18px; flex-shrink: 0; }
+.hc-icon-20 { width: 20px; height: 20px; flex-shrink: 0; }
+
+.hc-green { color: #16a34a; }
+.hc-star { color: #f5b230; fill: #f5b230; }
+
+.hc-eyebrow {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #41474e;
+}
+
+.hc-h2 {
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.9px;
+  color: #004262;
+}
+
+.hc-center-head {
+  max-width: 720px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.hc-intro {
+  max-width: 620px;
+  margin: 8px auto 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: #41474e;
+}
+
+/* small rounded pill (hero + support card) */
+.hc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 4px 12px;
+  background: #d6e7f8;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #004262;
+}
+
+.hc-pill-small { margin-bottom: 14px; }
+
+.hc-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #004262;
+}
+
+.hc-dot-gold { background: #f5b230; }
+
+/* Buttons */
+.hc-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 24px;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.hc-btn-tall { height: 46px; padding: 0 40px; }
+
+.hc-btn-yellow { background: #ffba31; color: #271900; }
+.hc-btn-yellow:hover { background: #f6ab14; }
+
+.hc-btn-grey { background: #eceef0; color: #004262; }
+.hc-btn-grey:hover { background: #dfe2e5; }
+
+.hc-btn-dark { background: #1c5679; color: #ffffff; }
+.hc-btn-dark:hover { background: #24638a; }
+
+/* Keyboard focus ring */
+.hc-page a:focus-visible,
+.hc-page button:focus-visible,
+.hc-faq-question:focus-visible {
+  outline: 2px solid #215a7d;
+  outline-offset: 2px;
+}
+
+/* Shared white card (categories + resources) */
+.hc-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(15, 44, 63, 0.05);
+}
+
+.hc-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hc-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  background: #d6e7f8;
+  color: #004262;
+}
+
+.hc-count {
+  padding: 3px 10px;
+  background: #eceef0;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: #41474e;
+}
+
+.hc-card-title {
+  margin: 16px 0 8px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+  color: #004262;
+}
+
+.hc-card-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: #41474e;
+}
+
+.hc-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #004262;
+  text-decoration: none;
+  align-self: flex-start;
+}
+
+.hc-card-link:hover { text-decoration: underline; }
+
+/* =====================================================
+   1. HERO
+   ===================================================== */
+.hc-hero {
+  padding: 62px 0 66px;
+  background: #f2f4f6;
+}
+
+.hc-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 462px;
+  gap: 32px;
+  align-items: center;
+}
+
+.hc-hero-title {
+  margin: 0 0 18px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 58px;
+  font-weight: 600;
+  line-height: 64px;
+  letter-spacing: -1.8px;
+  color: #004262;
+}
+
+.hc-hero-text {
+  max-width: 580px;
+  margin: 0 0 42px;
+  font-size: 18px;
+  line-height: 29px;
+  color: #41474e;
+}
+
+/* ----- search bar ----- */
+.hc-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 658px;
+  height: 58px;
+  padding: 0 8px 0 20px;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px -6px rgba(15, 44, 63, 0.18);
+}
+
+.hc-search:focus-within { box-shadow: 0 0 0 2px #215a7d; }
+
+.hc-search-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: #41474e;
+}
+
+.hc-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  color: #191c1e;
+}
+
+.hc-search-input:focus { outline: none; }
+.hc-search-input::placeholder { color: #6b7279; }
+
+.hc-search-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 4px;
+  background: #ffba31;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #271900;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.hc-search-btn:hover { background: #f6ab14; }
+
+/* ----- popular searches ----- */
+.hc-popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+  max-width: 658px;
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.hc-popular-label {
+  margin-right: 8px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #41474e;
+}
+
+.hc-popular-link {
+  color: #41474e;
+  text-decoration: underline;
+  text-decoration-color: #b8bec4;
+  text-underline-offset: 3px;
+}
+
+.hc-popular-link:hover { color: #004262; }
+
+/* grey dot between links */
+.hc-popular-link + .hc-popular-link::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 11px 2px;
+  border-radius: 50%;
+  background: #c4c9ce;
+  vertical-align: middle;
+}
+
+.hc-hero-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 26px 0 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #41474e;
+}
+
+.hc-hero-note svg { color: #004262; }
+
+/* ----- photo ----- */
+.hc-hero-photo {
+  position: relative;
+  height: 368px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #dfe4e8 0%, #8fa8b6 100%);
+  box-shadow: 0 25px 40px -16px rgba(15, 44, 63, 0.35);
+}
+
+.hc-hero-photo img { border-radius: 12px; }
+
+/* white badge that sticks out on the left */
+.hc-hero-badge {
+  position: absolute;
+  bottom: 24px;
+  left: -24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 16px;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 10px 24px -8px rgba(15, 44, 63, 0.25);
+  font-size: 14px;
+  color: #41474e;
+}
+
+.hc-hero-badge strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #004262;
+}
+
+.hc-online-dot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+/* =====================================================
+   2. CATEGORIES
+   ===================================================== */
+.hc-categories {
+  padding: 69px 0 64px;
+  background: #f8f9fb;
+}
+
+.hc-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.hc-cat-grid .hc-card { min-height: 226px; }
+
+/* design shows max 2 lines, then "..." */
+.hc-cat-grid .hc-card-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* =====================================================
+   3. FAQ
+   ===================================================== */
+.hc-faq {
+  padding: 69px 0 64px;
+  background: #f2f4f6;
+  scroll-margin-top: 80px;
+}
+
+.hc-faq-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.hc-faq-intro {
+  max-width: 450px;
+  margin: 0 0 6px;
+  font-size: 16px;
+  line-height: 24px;
+  color: #41474e;
+}
+
+/* ----- topic tabs ----- */
+.hc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+
+.hc-tab {
+  display: inline-flex;
+  align-items: center;
+  height: 31px;
+  padding: 0 16px;
+  background: #ffffff;
+  border-radius: 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #191c1e;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.hc-tab:hover { background: #e6eef6; }
+
+.hc-tab-active,
+.hc-tab-active:hover {
+  background: #004262;
+  color: #ffffff;
+}
+
+.hc-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: -16px 0 20px;
+  font-size: 14px;
+  color: #41474e;
+}
+
+.hc-clear {
+  font-weight: 600;
+  color: #004262;
+}
+
+/* ----- accordion items ----- */
+.hc-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hc-faq-item {
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(15, 44, 63, 0.05);
+}
+
+.hc-faq-question {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 80px;
+  padding: 12px 24px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.hc-faq-question::-webkit-details-marker { display: none; }
+
+.hc-code {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  background: #eceef0;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #41474e;
+}
+
+.hc-faq-text {
+  flex: 1;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+  color: #004262;
+}
+
+.hc-faq-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #eceef0;
+  color: #004262;
+  transition: transform 0.2s ease;
+}
+
+.hc-faq-item[open] .hc-faq-toggle { transform: rotate(180deg); }
+
+.hc-faq-answer {
+  margin: 0;
+  padding: 0 24px 22px;
+  font-size: 15px;
+  line-height: 25px;
+  color: #41474e;
+}
+
+.hc-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px 24px;
+  background: #ffffff;
+  border-radius: 6px;
+  font-size: 15px;
+  color: #41474e;
+}
+
+.hc-empty p { margin: 0; }
+
+/* =====================================================
+   4. RESOURCES
+   ===================================================== */
+.hc-resources {
+  padding: 69px 0 64px;
+  background: #f8f9fb;
+}
+
+.hc-res-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.hc-res-card { min-height: 275px; }
+
+/* =====================================================
+   5. STILL HAVE QUESTIONS
+   ===================================================== */
+.hc-support {
+  padding: 64px 0;
+  background: #f2f4f6;
+}
+
+.hc-support-card {
+  display: grid;
+  grid-template-columns: 1fr 428px;
+  gap: 64px;
+  align-items: center;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px -12px rgba(15, 44, 63, 0.15);
+}
+
+.hc-support-text {
+  max-width: 570px;
+  margin: 12px 0 24px;
+  font-size: 18px;
+  line-height: 29px;
+  color: #41474e;
+}
+
+.hc-support-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 30px;
+  padding: 0;
+  list-style: none;
+}
+
+.hc-support-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  color: #41474e;
+}
+
+.hc-support-list strong {
+  font-weight: 600;
+  color: #004262;
+}
+
+.hc-support-photo {
+  position: relative;
+  height: 321px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #5d7a8c 0%, #1d3442 100%);
+  box-shadow: 0 10px 24px -10px rgba(15, 44, 63, 0.4);
+}
+
+.hc-support-badge {
+  position: absolute;
+  bottom: 16px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 16px;
+  background: #ffffff;
+  border-radius: 2px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #004262;
+}
+
+/* =====================================================
+   6. CTA (navy)
+   ===================================================== */
+.hc-cta {
+  padding: 64px 0;
+  background: linear-gradient(180deg, #004263 0%, #0a425f 100%);
+}
+
+.hc-cta-inner { text-align: center; }
+
+.hc-cta-title {
+  max-width: 760px;
+  margin: 0 auto 16px;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 62px;
+  letter-spacing: -1.6px;
+  color: #ffffff;
+}
+
+.hc-cta-text {
+  max-width: 680px;
+  margin: 0 auto 40px;
+  font-size: 18px;
+  line-height: 29px;
+  color: #a9d3f0;
+}
+
+.hc-cta-buttons { justify-content: center; }
+
+.hc-cta-small {
+  margin: 30px 0 0;
+  font-size: 14px;
+  color: #c2d0da;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+/* Laptop */
+@media (max-width: 1200px) {
+  .hc-container { padding: 0 32px; }
+  .hc-res-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .hc-hero-grid,
+  .hc-support-card {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .hc-hero-badge { left: 16px; }
+  .hc-cat-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .hc-hero-title,
+  .hc-cta-title {
+    font-size: 44px;
+    line-height: 50px;
+  }
+  .hc-faq-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .hc-container { padding: 0 16px; }
+  .hc-hero,
+  .hc-categories,
+  .hc-faq,
+  .hc-resources,
+  .hc-support,
+  .hc-cta { padding: 48px 0; }
+  .hc-hero-title,
+  .hc-cta-title {
+    font-size: 34px;
+    line-height: 40px;
+    letter-spacing: -0.8px;
+  }
+  .hc-hero-text,
+  .hc-support-text,
+  .hc-cta-text {
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .hc-hero-text { margin-bottom: 28px; }
+  .hc-h2 {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -0.5px;
+  }
+  /* search: button goes under the input */
+  .hc-search {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 8px 8px 8px 16px;
+  }
+  .hc-search-input { height: 42px; }
+  .hc-search-btn { width: 100%; justify-content: center; }
+  .hc-hero-photo { height: 280px; }
+  .hc-hero-badge { right: 16px; }
+  .hc-cat-grid,
+  .hc-res-grid { grid-template-columns: 1fr; }
+  .hc-cat-grid .hc-card,
+  .hc-res-card { min-height: 0; }
+  /* tabs scroll sideways instead of wrapping into many rows */
+  .hc-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .hc-faq-question {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    min-height: 0;
+    padding: 16px;
+  }
+  .hc-faq-text {
+    flex-basis: 100%;
+    order: 3;
+    font-size: 16px;
+    line-height: 23px;
+  }
+  .hc-faq-toggle { margin-left: auto; }
+  .hc-faq-answer { padding: 0 16px 18px; }
+  .hc-support-card { padding: 24px 16px; }
+  .hc-support-photo { height: 240px; }
+  .hc-btn,
+  .hc-btn-tall { width: 100%; }
+}

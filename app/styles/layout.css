@@ -387,3 +387,49 @@
     gap: 12px 20px;
   }
 }
+
+/* ---------- Navbar: Login link + Apply button ---------- */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-login {
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #004262;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.nav-login:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.nav-login:focus-visible {
+  outline: 2px solid #215a7d;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Mobile menu: Login and Apply stacked, full width */
+@media (max-width: 1024px) {
+  .nav-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .nav-login {
+    padding: 12px 0;
+    text-align: center;
+  }
+}

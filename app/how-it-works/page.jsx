@@ -20,7 +20,7 @@ export const metadata = {
 // shipped for this page's content.
 export default function HowItWorksPage() {
   return (
-    <>
+    <main>
       <HowHero />
       <HowSteps />
       <HowRequirements />
@@ -29,6 +29,6 @@ export default function HowItWorksPage() {
       <HowEssentials />
       <HowFaq />
       <HowCta />
-    </>
+    </main>
   );
 }

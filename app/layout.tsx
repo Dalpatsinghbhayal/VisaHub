@@ -4,6 +4,7 @@ import "./globals.css";
 import "./styles/layout.css";
 import Navbar from "./components/common/Navbar";
 import Footer from "./components/common/Footer";
+import HideOnAuth from "./components/common/HideOnAuth"; // NEW: hides Navbar/Footer on /login etc.
 import { SITE_URL } from "./lib/routes";
 
 const inter = Inter({
@@ -47,9 +48,14 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       <body>
-        <Navbar />
+        {/* NEW: Navbar and Footer are hidden on auth pages (login, register...) */}
+        <HideOnAuth>
+          <Navbar />
+        </HideOnAuth>
         {children}
-        <Footer />
+        <HideOnAuth>
+          <Footer />
+        </HideOnAuth>
       </body>
     </html>
   );

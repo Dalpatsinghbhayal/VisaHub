@@ -27,20 +27,21 @@ const securityHeaders = [
   },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
-  {
-    key: "Strict-Transport-Security",
-    value: "max-age=63072000; includeSubDomains; preload",
-  },
   { key: "X-DNS-Prefetch-Control", value: "on" },
+  ...(!isDev
+    ? [
+        {
+          key: "Strict-Transport-Security",
+          value: "max-age=63072000; includeSubDomains; preload",
+        },
+      ]
+    : []),
 ];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
-  },
-  experimental: {
-    agentFeedback: true,
   },
   cacheComponents: true,
   partialPrefetching: true,
@@ -52,6 +53,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      {
+        source: "/visa-services/consultation",
+        destination: "/book-consultation",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
@@ -60,6 +70,15 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/img/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+      {
+        source: "/docs/:path*",
         headers: [
           {
             key: "Cache-Control",

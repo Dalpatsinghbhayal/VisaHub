@@ -15,7 +15,7 @@ export const metadata = {
 // URL: /destinations 
 export default function DestinationsPage() {
   return (
-    <>
+    <main>
       <DestHero />
       {/* Search panel + Popular + Directory: filters work with us */}
       <DestinationExplorer>
@@ -24,6 +24,6 @@ export default function DestinationsPage() {
       <DestRegions />
       <DestPreview />
       <DestHelp />
-    </>
+    </main>
   );
 }

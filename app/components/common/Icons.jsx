@@ -1,6 +1,6 @@
 /* =====================================================
    SHARED ICONS
-   All components import icons from this file:
+   Every component imports its icons from this file:
    import { ArrowIcon, CheckCircleIcon } from "./Icons";
    ===================================================== */
 
@@ -321,8 +321,7 @@ export function RouteIcon({ className }) {
   );
 }
 
-
-// about page icons
+/* ---------- About page ---------- */
 export function GlobeIcon({ className }) {
   return (
     <Svg className={className}>
@@ -491,8 +490,6 @@ export function MountainIcon({ className }) {
   );
 }
 
-
-
 /* ---------- Visa Services page ---------- */
 export function ArrowDownIcon({ className }) {
   return (
@@ -518,7 +515,6 @@ export function UserCheckIcon({ className }) {
     </Svg>
   );
 }
-
 
 /* ---------- How It Works page ---------- */
 export function NetworkIcon({ className }) {
@@ -654,3 +650,348 @@ export function PlaneIcon({ className }) {
     </Svg>
   );
 }
+
+/* ---------- Blogs page ---------- */
+export function StarIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9Z" />
+    </Svg>
+  );
+}
+
+export function BookmarkIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M6 3h12v18l-6-4-6 4Z" />
+    </Svg>
+  );
+}
+
+export function BookOpenIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3Z" />
+      <path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7Z" />
+    </Svg>
+  );
+}
+
+export function LoaderIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M12 3a9 9 0 1 0 9 9" />
+    </Svg>
+  );
+}
+
+/* ---------- Blog detail page ---------- */
+export function ChevronRightIcon({ className }) {
+  return (
+    <Svg className={className} strokeWidth={2.5}>
+      <path d="m9 6 6 6-6 6" />
+    </Svg>
+  );
+}
+
+export function LinkIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
+      <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+    </Svg>
+  );
+}
+
+export function ShareIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <circle cx="18" cy="5" r="2.5" />
+      <circle cx="6" cy="12" r="2.5" />
+      <circle cx="18" cy="19" r="2.5" />
+      <path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4" />
+    </Svg>
+  );
+}
+
+export function PrintIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M7 9V3h10v6" />
+      <rect x="3" y="9" width="18" height="8" rx="2" />
+      <path d="M7 14h10v7H7Z" />
+    </Svg>
+  );
+}
+
+export function CopyIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <rect x="8" y="8" width="12" height="13" rx="2" />
+      <path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2" />
+    </Svg>
+  );
+}
+
+export function SignalIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8 15v-2M11 15V9M14 15v-4M17 15v-1" />
+    </Svg>
+  );
+}
+
+/* ---------- Contact page ---------- */
+export function ArchiveIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <rect x="3" y="4" width="18" height="5" rx="1" />
+      <path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4" />
+    </Svg>
+  );
+}
+
+export function ChatIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M3 5h13v9H8l-5 4Z" />
+      <path d="M8 14v1a1 1 0 0 0 1 1h7l4 3V9a1 1 0 0 0-1-1h-3" />
+    </Svg>
+  );
+}
+
+/* ---------- Login page ---------- */
+export function ArrowLeftIcon({ className }) {
+  return (
+    <Svg className={className} strokeWidth={2.5}>
+      <path d="M20 12H4M11 5l-7 7 7 7" />
+    </Svg>
+  );
+}
+
+export function EyeOffIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M3 3l18 18" />
+      <path d="M10.6 5.1A10 10 0 0 1 12 5c5.5 0 9 7 9 7a16 16 0 0 1-2.6 3.4M6.6 6.6A16 16 0 0 0 3 12s3.5 7 9 7a9 9 0 0 0 4.4-1.2" />
+      <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+    </Svg>
+  );
+}
+
+export function AtIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" />
+    </Svg>
+  );
+}
+
+export function KeyIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <circle cx="8" cy="15" r="4" />
+      <path d="m11 12 9-9M16 7l3 3M14 9l2 2" />
+    </Svg>
+  );
+}
+
+export function UsersIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+      <path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6" />
+    </Svg>
+  );
+}
+
+// Brand logos (filled, original colours)
+export function GoogleIcon({ className }) {
+  return (
+    <svg aria-hidden="true" className={className} viewBox="0 0 24 24">
+      <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7Z" />
+      <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24Z" />
+      <path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1Z" />
+      <path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9Z" />
+    </svg>
+  );
+}
+
+export function AppleIcon({ className }) {
+  return (
+    <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.5a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.1-4.1ZM13.9 5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4Z" />
+    </svg>
+  );
+}
+
+/* ---------- Register page ---------- */
+export function UserIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0" />
+    </Svg>
+  );
+}
+
+/* ---------- Destination detail page ---------- */
+export function HomeIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M3 11 12 4l9 7" />
+      <path d="M5 10v10h14V10" />
+    </Svg>
+  );
+}
+
+export function CalendarIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2" />
+    </Svg>
+  );
+}
+
+export function FingerprintIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M6 18a12 12 0 0 1-1-5 7 7 0 0 1 14 0" />
+      <path d="M9 20a14 14 0 0 1-1-7 4 4 0 0 1 8 0c0 2 0 4-.5 6" />
+      <path d="M12 13c0 3 0 5-1 8M19 16c0 1.5-.2 2.5-.5 3.5" />
+    </Svg>
+  );
+}
+
+export function DownloadIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M12 3v12M7 10l5 5 5-5M4 20h16" />
+    </Svg>
+  );
+}
+
+export function CalculatorIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <rect x="4" y="3" width="16" height="18" rx="2" />
+      <path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2" />
+    </Svg>
+  );
+}
+
+export function MapPinIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </Svg>
+  );
+}
+
+export function BuildingIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M4 21V8l6-3v16M10 21V3l10 4v14M3 21h18" />
+      <path d="M13 9h2M13 13h2M13 17h2M6 12h2M6 16h2" />
+    </Svg>
+  );
+}
+
+export function FileSearchIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Z" />
+      <path d="M14 3v5h5" />
+      <circle cx="11.5" cy="13.5" r="2.5" />
+      <path d="m13.5 15.5 2 2" />
+    </Svg>
+  );
+}
+
+export function CalendarCheckIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4" />
+    </Svg>
+  );
+}
+
+export function ScaleIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7ZM19 7l-3 7a3 3 0 0 0 6 0l-3-7Z" />
+    </Svg>
+  );
+}
+
+/* ---------- Visa category detail page ---------- */
+export function MapIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z" />
+      <path d="M9 4v14M15 6v14" />
+    </Svg>
+  );
+}
+
+export function BedIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5" />
+      <circle cx="7" cy="11" r="2" />
+    </Svg>
+  );
+}
+
+/* ---------- Apply page ---------- */
+export function MinusIcon({ className }) {
+  return (
+    <Svg className={className} strokeWidth={2.5}>
+      <path d="M5 12h14" />
+    </Svg>
+  );
+}
+
+/* ---------- Track page ---------- */
+export function BellIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4Z" />
+      <path d="M10 21h4M12 8v4M12 14.5v.5" />
+    </Svg>
+  );
+}
+
+export function InboxIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M3 14h5l1 2h6l1-2h5" />
+    </Svg>
+  );
+}
+
+export function MailCheckIcon({ className }) {
+  return (
+    <Svg className={className}>
+      <path d="M21 12V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h9" />
+      <path d="m3 6 9 6 9-6M15 18l2 2 4-4" />
+    </Svg>
+  );
+}
+
+/* ---------- Book a consultation page ---------- */
+export function ArrowUpRightIcon({ className }) {
+  return (
+    <Svg className={className} strokeWidth={2.2}>
+      <path d="M7 17 17 7M8 7h9v9" />
+    </Svg>
+  );
+}
+
